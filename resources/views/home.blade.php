@@ -35,10 +35,13 @@
             </span>
         </a>
 
-        <div class="flex min-h-40 sm:min-h-52 flex-col justify-between bg-sun p-6">
+        <a href="{{ route('podium') }}" class="flex min-h-40 sm:min-h-52 flex-col justify-between bg-sun p-6 hover:bg-black hover:text-white">
             <span class="text-sm uppercase tracking-widest">Meilleur score</span>
-            <span><span class="block font-display text-5xl font-medium">{{ $bestScore ?? '—' }}</span><span class="text-sm">points</span></span>
-        </div>
+            <span class="flex items-end justify-between">
+                <span><span class="block font-display text-5xl font-medium">{{ $bestScore ?? '—' }}</span><span class="text-sm">points · voir le podium</span></span>
+                <x-arrow class="size-7" />
+            </span>
+        </a>
     </section>
     <div class="border-b border-black"></div>
 </x-layout>

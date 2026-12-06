@@ -20,6 +20,7 @@
                 @auth
                     <a href="{{ route('games.create') }}" class="hidden items-center border-l border-black px-6 hover:bg-black hover:text-white md:flex">Jouer</a>
                     <a href="{{ route('games.index') }}" class="hidden items-center border-l border-black px-6 hover:bg-black hover:text-white md:flex">Mes parties</a>
+                    <a href="{{ route('podium') }}" class="hidden items-center border-l border-black px-6 hover:bg-black hover:text-white md:flex">Podium</a>
                     <a href="{{ route('rules') }}" class="hidden items-center border-l border-black px-6 hover:bg-black hover:text-white md:flex">Règles</a>
                     <form method="POST" action="{{ route('logout') }}" class="hidden md:flex">
                         @csrf
@@ -34,6 +35,7 @@
                         <div class="fixed inset-x-0 top-16 border-b border-black bg-white">
                             <a href="{{ route('games.create') }}" class="flex items-center justify-between border-b border-black px-4 py-5 font-display text-lg">Jouer <x-arrow /></a>
                             <a href="{{ route('games.index') }}" class="flex items-center justify-between border-b border-black px-4 py-5 font-display text-lg">Mes parties <x-arrow /></a>
+                            <a href="{{ route('podium') }}" class="flex items-center justify-between border-b border-black px-4 py-5 font-display text-lg">Podium <x-arrow /></a>
                             <a href="{{ route('rules') }}" class="flex items-center justify-between border-b border-black px-4 py-5 font-display text-lg">Règles <x-arrow /></a>
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf

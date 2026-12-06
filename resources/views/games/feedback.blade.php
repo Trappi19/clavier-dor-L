@@ -41,4 +41,5 @@
         // Passage automatique à la suite
         setTimeout(() => window.location.href = document.getElementById('next').href, 1800);
     </script>
+    <x-debug-menu :game="$game" />
 </x-layout>

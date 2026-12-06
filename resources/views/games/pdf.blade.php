@@ -97,6 +97,8 @@
                         </td>
                         @if ($answer->action === 'skip')
                             <td class="skip">Question passée (rôle)</td>
+                        @elseif ($answer->action === 'debug')
+                            <td class="skip">Passée (debug)</td>
                         @else
                             <td @class(['ok' => $answer->is_correct, 'ko' => ! $answer->is_correct])>{{ $q->choices()[$answer->chosen_choice] ?? '—' }}</td>
                         @endif

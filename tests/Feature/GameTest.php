@@ -127,6 +127,8 @@ class GameTest extends TestCase
         $this->get("/parties/{$game->id}/resultats")->assertOk()->assertSee('115');
         $this->get('/parties')->assertOk()->assertSee('Historique');
 
+        $this->get('/podium')->assertOk()->assertSee('Sevan')->assertSee('115');
+
         $pdf = $this->get("/parties/{$game->id}/pdf");
         $pdf->assertOk()->assertHeader('content-type', 'application/pdf');
         $this->assertStringStartsWith('%PDF', $pdf->getContent());

@@ -25,4 +25,5 @@
             <a href="{{ route('home') }}" class="btn w-full">Sauvegarder et quitter <x-arrow /></a>
         </div>
     </section>
+    <x-debug-menu :game="$game" />
 </x-layout>

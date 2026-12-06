@@ -68,4 +68,5 @@
             @endforeach
         </form>
     </div>
+    <x-debug-menu :game="$game" />
 </x-layout>

@@ -279,6 +279,46 @@ class GameService
     }
 
     // ------------------------------------------------------------------
+    //  Debug (tests manuels) — voir config/game.php
+    // ------------------------------------------------------------------
+
+    /** Répond juste ou passe la question en cours (0 pt, marquée "debug"). */
+    public function debugQuestion(Game $game, bool $correct): void
+    {
+        $this->ensureQuestionPending($game);
+
+        if ($correct) {
+            $this->answer($game, $game->currentQuestion->correct_choice);
+
+            return;
+        }
+
+        $this->recordAnswer($game, 'debug', null, false, 0);
+        $this->advance($game, 0);
+    }
+
+    /** Termine le thème en cours (bonnes réponses ou 0 point). */
+    public function debugFinishTheme(Game $game, bool $correct): void
+    {
+        DB::transaction(function () use ($game, $correct) {
+            while (! $game->isThemeCompleted()) {
+                $this->debugQuestion($game, $correct);
+            }
+        });
+    }
+
+    /** Termine toute la partie (bonnes réponses ou 0 point). */
+    public function debugFinishGame(Game $game, bool $correct): void
+    {
+        DB::transaction(function () use ($game, $correct) {
+            while (! $game->isFinished()) {
+                $this->debugFinishTheme($game, $correct);
+                $this->nextTheme($game);
+            }
+        });
+    }
+
+    // ------------------------------------------------------------------
     //  Gardes
     // ------------------------------------------------------------------
 

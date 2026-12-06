@@ -76,6 +76,16 @@ class Game extends Model
         return $query->where('status', self::STATUS_FINISHED);
     }
 
+    /** Meilleures parties terminées, tous joueurs confondus. */
+    public function scopeTopScores(Builder $query, int $limit = 20): Builder
+    {
+        return $query->finished()
+            ->with(['role', 'user'])
+            ->orderByDesc('total_score')
+            ->orderBy('finished_at')
+            ->limit($limit);
+    }
+
     public function isFinished(): bool
     {
         return $this->status === self::STATUS_FINISHED;
