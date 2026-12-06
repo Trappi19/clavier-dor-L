@@ -103,6 +103,25 @@ class GameController extends Controller
         ]);
     }
 
+    /** Menu debug (local uniquement) : mêmes actions que sur le site. */
+    public function debug(Request $request, Game $game): GameResource
+    {
+        $action = $request->validate([
+            'action' => ['required', 'in:correct,skip,theme-correct,theme-skip,game-correct,game-skip'],
+        ])['action'];
+
+        match ($action) {
+            'correct' => $this->games->debugQuestion($game, true),
+            'skip' => $this->games->debugQuestion($game, false),
+            'theme-correct' => $this->games->debugFinishTheme($game, true),
+            'theme-skip' => $this->games->debugFinishTheme($game, false),
+            'game-correct' => $this->games->debugFinishGame($game, true),
+            'game-skip' => $this->games->debugFinishGame($game, false),
+        };
+
+        return new GameResource($game->fresh(['role', 'currentQuestion']));
+    }
+
     public function destroy(Game $game): JsonResponse
     {
         $game->delete();

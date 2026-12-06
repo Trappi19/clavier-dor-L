@@ -149,6 +149,24 @@ class ApiTest extends TestCase
         $this->deleteJson("/api/games/{$game['id']}")->assertForbidden();
     }
 
+    public function test_config_and_debug_endpoint(): void
+    {
+        config(['game.debug_menu' => false]);
+        $this->getJson('/api/config')->assertOk()->assertJsonPath('debug_menu', false);
+
+        $this->api();
+        $game = $this->startGame();
+        $this->postJson("/api/games/{$game['id']}/debug", ['action' => 'correct'])->assertNotFound();
+
+        config(['game.debug_menu' => true]);
+        $this->getJson('/api/config')->assertJsonPath('debug_menu', true);
+        $this->postJson("/api/games/{$game['id']}/debug", ['action' => 'theme-correct'])->assertOk()
+            ->assertJsonPath('data.theme_completed', true)
+            ->assertJsonPath('data.total_score', 23);
+        $this->postJson("/api/games/{$game['id']}/debug", ['action' => 'game-skip'])->assertOk()
+            ->assertJsonPath('data.status', 'finished');
+    }
+
     public function test_delete_game_and_podium(): void
     {
         $this->api();

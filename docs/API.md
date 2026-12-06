@@ -19,6 +19,7 @@ Authentification par token **Sanctum** : `Authorization: Bearer <token>` sur tou
 |---|---|---|
 | GET | `/roles` | `{data: [{id, name, effect, description, uses_per_theme, uses_per_game, is_available}]}` |
 | GET | `/themes` | `{data: [{id, position, name, color}]}` |
+| GET | `/config` | `{debug_menu}` : le menu debug est-il actif sur ce serveur |
 | GET | `/podium` 🔒 | `{data: [{rank, game_id, player_name, user_name, role, total_score, finished_at}]}` (top 20) |
 
 ## Parties 🔒
@@ -33,6 +34,7 @@ Authentification par token **Sanctum** : `Authorization: Bearer <token>` sur tou
 | POST | `/games/{id}/next-theme` | — | `{data: Game}` (termine la partie après le thème 5) |
 | GET | `/games/{id}/results` | — | `{game, themes: [{position, name, color, points, correct}]}` |
 | DELETE | `/games/{id}` | — | `204` |
+| POST | `/games/{id}/debug` | `action` : `correct`, `skip`, `theme-correct`, `theme-skip`, `game-correct`, `game-skip` | `{data: Game}` · **404 hors local** |
 
 Erreurs : `401` non connecté · `403` partie d'un autre joueur · `422` action impossible (`{message}`) ou validation (`{message, errors}`).
 

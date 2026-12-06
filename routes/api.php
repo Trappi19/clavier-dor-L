@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CatalogController;
 use App\Http\Controllers\Api\GameController;
+use App\Http\Middleware\EnsureDebugMenuEnabled;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -16,6 +17,7 @@ Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:6,
 
 Route::get('/roles', [CatalogController::class, 'roles']);
 Route::get('/themes', [CatalogController::class, 'themes']);
+Route::get('/config', fn () => ['debug_menu' => (bool) config('game.debug_menu')]);
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
@@ -32,5 +34,9 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/next-theme', [GameController::class, 'nextTheme'])->can('update', 'game');
         Route::get('/results', [GameController::class, 'results'])->can('view', 'game');
         Route::delete('/', [GameController::class, 'destroy'])->can('delete', 'game');
+
+        // Menu debug de l'app mobile (local uniquement)
+        Route::post('/debug', [GameController::class, 'debug'])
+            ->middleware(EnsureDebugMenuEnabled::class)->can('update', 'game');
     });
 });
