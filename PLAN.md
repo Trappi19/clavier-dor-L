@@ -47,11 +47,15 @@ La logique du jeu est écrite **une seule fois** dans `app/Services/` et appelé
 5. [x] Layout responsive (Tailwind) — DA carrée : traits noirs 1px, aplats de couleur par thème, police Unbounded + Inter
 6. [x] `GameService` + effets de rôles (pattern Strategy)
 7. [x] Écrans de jeu : nouvelle partie, choix du rôle, quiz, fin de thème, fin de partie
-8. [ ] Parties en cours / reprise, historique (fait) — podium (à faire)
+8. [x] Parties en cours / reprise, historique, podium
 9. [x] Export PDF des scores
-10. [ ] API Sanctum (auth + jeu) — **point d'étape mi-parcours**
+10. [x] API Sanctum (auth + jeu), doc dans `docs/API.md` — **point d'étape mi-parcours**
 11. [ ] App mobile
 12. [ ] Tests, jeu de données, retour d'expérience, soutenance (J8)
+
+## Outils de test
+
+- **Menu debug** (bouton en bas à droite pendant une partie) : bonne réponse, passer la question, finir le thème / la partie. Actif seulement si `APP_ENV=local` (ou `GAME_DEBUG_MENU=true`), routes en 404 sinon.
 
 ## Plus tard (reporté)
 
@@ -61,7 +65,7 @@ La logique du jeu est écrite **une seule fois** dans `app/Services/` et appelé
 
 ## Tests
 
-`php artisan test` : auth, déroulement complet d'une partie, barème (boss, DevOps, Cache), quotas de chaque rôle, accès aux parties d'un autre joueur.
+`php artisan test` (31 tests) : auth web et API, déroulement complet d'une partie, barème (boss, DevOps, Cache), quotas de chaque rôle, menu debug, PDF, podium, accès aux parties d'un autre joueur.
 
 ## Corrections du jeu de données (vs Unity)
 
