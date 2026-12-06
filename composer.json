@@ -48,6 +48,8 @@
         ],
         "dev:phone": [
             "Composer\\Config::disableProcessTimeout",
+            "@php -r \"@unlink('public/hot');\"",
+            "npm run build",
             "@php artisan app:phone-url",
             "@putenv DEV_SERVE_HOST=0.0.0.0",
             "@php artisan dev"
