@@ -8,7 +8,7 @@ Portage du quiz Unity `Quiz-Game_V2` en **site web MVC (Laravel)** + **API** pou
 |---|---|
 | Web MVC | Laravel 13 + Blade + Tailwind (responsive, mobile-first) |
 | API mobile | Laravel `routes/api.php` + Sanctum (tokens) |
-| Mobile | Kotlin Multiplatform / Compose (à confirmer) |
+| Mobile | Kotlin Multiplatform + Compose Multiplatform (Android, iOS, desktop), Ktor — dossier `mobile/` |
 | BDD | MariaDB locale `clavier_dor` (PC portable) |
 | PDF | `barryvdh/laravel-dompdf` |
 
@@ -50,7 +50,7 @@ La logique du jeu est écrite **une seule fois** dans `app/Services/` et appelé
 8. [x] Parties en cours / reprise, historique, podium
 9. [x] Export PDF des scores
 10. [x] API Sanctum (auth + jeu), doc dans `docs/API.md` — **point d'étape mi-parcours**
-11. [ ] App mobile
+11. [x] App mobile (connexion, nouvelle partie, jeu, rôles, fin de thème, résultats, parties, podium, menu debug)
 12. [ ] Tests, jeu de données, retour d'expérience, soutenance (J8)
 
 ## Outils de test
