@@ -1,43 +1,47 @@
-<x-layout title="Mes parties">
-    <div class="flex items-center justify-between gap-3">
-        <h1 class="text-2xl font-bold sm:text-3xl">Mes parties</h1>
-        <a href="{{ route('games.create') }}" class="btn-primary py-2!">+ Nouvelle</a>
-    </div>
+<x-layout title="Mes parties" :full="true">
+    <section class="flex flex-wrap items-end justify-between gap-6 border-b border-black p-6 sm:p-10">
+        <h1 class="font-display text-4xl font-medium sm:text-6xl">Mes parties</h1>
+        <a href="{{ route('games.create') }}" class="btn-primary w-full sm:w-64">Nouvelle partie <x-arrow /></a>
+    </section>
 
-    <h2 class="mb-3 mt-8 text-lg font-semibold">En cours</h2>
+    <h2 class="border-b border-black bg-lime px-6 py-3 text-xs font-medium uppercase tracking-widest sm:px-10">En cours · {{ $inProgress->count() }}</h2>
     @forelse ($inProgress as $game)
-        <div class="card mb-3 flex flex-col gap-3 p-4! sm:flex-row sm:items-center sm:justify-between">
-            <div>
-                <p class="font-semibold">{{ $game->player_name }} <span class="font-normal text-slate-400">· {{ $game->role?->name }}</span></p>
-                <p class="text-sm text-slate-400">
-                    Thème {{ $game->current_theme }}/5 · Question {{ $game->currentQuestionNumber() }}/20 ·
-                    <span class="text-gold-400">{{ $game->total_score }} pts</span> · {{ $game->updated_at->diffForHumans() }}
+        <div class="grid items-stretch border-b border-black sm:grid-cols-[1fr_auto_auto]">
+            <div class="px-6 py-5 sm:px-10">
+                <p class="font-display text-lg font-medium">{{ $game->player_name }}</p>
+                <p class="mt-1 text-sm text-black/60">
+                    {{ $game->role?->name }} · Thème {{ $game->current_theme }}/5 · Question {{ $game->currentQuestionNumber() }}/20 ·
+                    {{ $game->total_score }} pts · {{ $game->updated_at->diffForHumans() }}
                 </p>
             </div>
-            <div class="flex gap-2">
-                <a href="{{ route('games.show', $game) }}" class="btn-primary flex-1 py-2!">Reprendre</a>
-                <form method="POST" action="{{ route('games.destroy', $game) }}" onsubmit="return confirm('Supprimer cette partie ?')">
-                    @csrf @method('DELETE')
-                    <button class="btn-danger py-2!" title="Supprimer">🗑</button>
-                </form>
-            </div>
+            <a href="{{ route('games.show', $game) }}" class="flex items-center justify-between gap-6 border-t border-black px-6 py-4 font-medium hover:bg-black hover:text-white sm:border-t-0 sm:border-l">
+                Reprendre <x-arrow />
+            </a>
+            <form method="POST" action="{{ route('games.destroy', $game) }}" onsubmit="return confirm('Supprimer cette partie ?')" class="flex">
+                @csrf @method('DELETE')
+                <button class="flex w-full cursor-pointer items-center justify-between gap-6 border-t border-black px-6 py-4 text-black/60 hover:bg-coral hover:text-black sm:border-t-0 sm:border-l">
+                    Supprimer
+                </button>
+            </form>
         </div>
     @empty
-        <p class="text-slate-400">Aucune partie en cours.</p>
+        <p class="border-b border-black px-6 py-5 text-black/60 sm:px-10">Aucune partie en cours.</p>
     @endforelse
 
-    <h2 class="mb-3 mt-8 text-lg font-semibold">Historique</h2>
+    <h2 class="border-b border-black bg-sun px-6 py-3 text-xs font-medium uppercase tracking-widest sm:px-10">Historique</h2>
     @forelse ($finished as $game)
-        <a href="{{ route('games.results', $game) }}" class="card mb-3 flex items-center justify-between gap-3 p-4! transition hover:border-gold-400">
-            <div>
-                <p class="font-semibold">{{ $game->player_name }} <span class="font-normal text-slate-400">· {{ $game->role?->name }}</span></p>
-                <p class="text-sm text-slate-400">{{ $game->finished_at?->format('d/m/Y H:i') }}</p>
-            </div>
-            <span class="text-xl font-bold text-gold-400">{{ $game->total_score }} <span class="text-sm font-normal text-slate-400">pts</span></span>
+        <a href="{{ route('games.results', $game) }}" class="grid grid-cols-[1fr_auto] items-center gap-6 border-b border-black px-6 py-5 hover:bg-black hover:text-white sm:px-10">
+            <span>
+                <span class="block font-display text-lg font-medium">{{ $game->player_name }}</span>
+                <span class="mt-1 block text-sm opacity-60">{{ $game->role?->name }} · {{ $game->finished_at?->format('d/m/Y H:i') }}</span>
+            </span>
+            <span class="flex items-center gap-4 font-display text-2xl font-medium">{{ $game->total_score }} <x-arrow /></span>
         </a>
     @empty
-        <p class="text-slate-400">Aucune partie terminée pour l'instant.</p>
+        <p class="border-b border-black px-6 py-5 text-black/60 sm:px-10">Aucune partie terminée pour l'instant.</p>
     @endforelse
 
-    <div class="mt-4">{{ $finished->links() }}</div>
+    @if ($finished->hasPages())
+        <div class="px-6 py-5 sm:px-10">{{ $finished->links() }}</div>
+    @endif
 </x-layout>

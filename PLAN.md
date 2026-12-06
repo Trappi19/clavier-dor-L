@@ -44,11 +44,11 @@ La logique du jeu est écrite **une seule fois** dans `app/Services/` et appelé
 2. [x] Script de correction de la BDD Unity (`database/sql/fix_quizgame.sql`)
 3. [x] Migrations, models, seeders (données corrigées)
 4. [x] Authentification web (inscription / connexion / déconnexion)
-5. [x] Layout responsive (Tailwind)
+5. [x] Layout responsive (Tailwind) — DA carrée : traits noirs 1px, aplats de couleur par thème, police Unbounded + Inter
 6. [x] `GameService` + effets de rôles (pattern Strategy)
 7. [x] Écrans de jeu : nouvelle partie, choix du rôle, quiz, fin de thème, fin de partie
 8. [ ] Parties en cours / reprise, historique (fait) — podium (à faire)
-9. [ ] Export PDF des scores
+9. [x] Export PDF des scores
 10. [ ] API Sanctum (auth + jeu) — **point d'étape mi-parcours**
 11. [ ] App mobile
 12. [ ] Tests, jeu de données, retour d'expérience, soutenance (J8)

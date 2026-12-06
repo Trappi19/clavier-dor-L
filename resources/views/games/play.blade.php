@@ -1,63 +1,71 @@
-<x-layout :title="$theme->name">
+<x-layout :title="$theme->name" :full="true">
     @include('games.partials.header')
 
-    <div class="mb-3 flex flex-wrap items-center gap-2 text-sm">
-        <span class="text-slate-400">Question {{ $game->currentQuestionNumber() }} / 20</span>
-        @if ($game->isBossQuestion())
-            <span class="rounded-full bg-red-500/15 px-3 py-1 font-semibold text-red-400">⚔️ Boss · x2</span>
-        @endif
-        @switch($game->current_question_type)
-            @case('difficile')
-                <span class="rounded-full bg-purple-500/15 px-3 py-1 font-semibold text-purple-300">DevOps · +3 / -1</span>
-                @break
-            @case('secours')
-                <span class="rounded-full bg-sky-500/15 px-3 py-1 font-semibold text-sky-300">Multi Langage</span>
-                @break
-            @case('cache')
-                <span class="rounded-full bg-emerald-500/15 px-3 py-1 font-semibold text-emerald-300">Cache · +1</span>
-                @break
-        @endswitch
-    </div>
+    <div class="grid lg:grid-cols-3">
+        {{-- Question --}}
+        <section class="flex min-h-[34vh] flex-col justify-between gap-8 border-b border-black p-6 sm:p-10 lg:col-span-2 lg:min-h-[46vh] lg:border-r"
+                 style="background-color: {{ $theme->color() }}">
+            <div class="flex flex-wrap gap-2">
+                <span class="tag">Question {{ $game->currentQuestionNumber() }}/20</span>
+                @if ($game->isBossQuestion())
+                    <span class="tag border-black bg-black text-white">Boss · x2</span>
+                @endif
+                @switch($game->current_question_type)
+                    @case('difficile') <span class="tag">DevOps · +3 / −1</span> @break
+                    @case('secours') <span class="tag">Multi Langage</span> @break
+                    @case('cache') <span class="tag">Cache · +1</span> @break
+                @endswitch
+            </div>
 
-    <div class="card">
-        <h1 class="text-xl font-semibold leading-snug sm:text-2xl">{{ $question->text }}</h1>
+            <h1 class="font-display text-2xl leading-snug font-medium sm:text-4xl">{{ $question->text }}</h1>
 
-        @if ($game->hint_shown)
-            <p class="mt-4 rounded-xl border border-gold-500/40 bg-gold-400/10 px-4 py-3 text-sm text-gold-300">
-                💡 {{ $question->hint ?: 'Aucun indice disponible.' }}
-            </p>
-        @endif
-    </div>
+            @if ($game->hint_shown)
+                <p class="border border-black bg-white px-4 py-3">
+                    <span class="font-medium">Indice ·</span> {{ $question->hint ?: 'Aucun indice disponible.' }}
+                </p>
+            @endif
+        </section>
 
-    <form method="POST" action="{{ route('games.answer', $game) }}" class="mt-4 grid gap-3 sm:grid-cols-2">
-        @csrf
-        <input type="hidden" name="question_id" value="{{ $question->id }}">
-        @foreach ($question->choices() as $index => $choice)
-            @php($hidden = in_array($index, $game->hidden_choices ?? [], true))
-            <button name="choice" value="{{ $index }}" @disabled($hidden)
-                @class([
-                    'flex min-h-16 items-center gap-3 rounded-2xl border px-4 py-3 text-left font-medium transition',
-                    'border-slate-700 bg-slate-900 hover:border-gold-400 hover:bg-slate-800 active:scale-[.98]' => ! $hidden,
-                    'cursor-not-allowed border-slate-800 bg-slate-950 text-slate-600 line-through' => $hidden,
-                ])>
-                <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-slate-800 text-sm text-slate-300">{{ chr(64 + $index) }}</span>
-                <span>{{ $choice }}</span>
-            </button>
-        @endforeach
-    </form>
+        {{-- Rôle --}}
+        <aside class="order-3 flex flex-col justify-between gap-6 border-b border-black p-6 sm:p-10 lg:order-none">
+            <div>
+                <p class="label">Rôle</p>
+                <p class="font-display text-2xl font-medium">{{ $game->role?->name ?? 'Aucun' }}</p>
+                <p class="mt-2 text-sm text-black/60">{{ $game->role?->description }}</p>
+            </div>
 
-    <div class="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <a href="{{ route('home') }}" class="text-center text-sm text-slate-400 hover:text-slate-100">
-            💾 Sauvegarder et quitter
-        </a>
+            @if ($actionLabel)
+                <form method="POST" action="{{ route('games.action', $game) }}">
+                    @csrf
+                    <button class="btn-primary w-full" @disabled(! $canUseRole)>
+                        <span>{{ $actionLabel }}</span>
+                        <span class="font-display">x{{ $remainingUses }}</span>
+                    </button>
+                </form>
+            @endif
+        </aside>
 
-        @if ($actionLabel)
-            <form method="POST" action="{{ route('games.action', $game) }}">
-                @csrf
-                <button class="btn-secondary w-full sm:w-auto" @disabled(! $canUseRole)>
-                    ⚡ {{ $actionLabel }} <span class="text-slate-400">x{{ $remainingUses }}</span>
+        {{-- Réponses --}}
+        <form method="POST" action="{{ route('games.answer', $game) }}"
+              class="order-2 grid gap-px border-b border-black bg-black sm:grid-cols-2 lg:order-none lg:col-span-3">
+            @csrf
+            <input type="hidden" name="question_id" value="{{ $question->id }}">
+            @foreach ($question->choices() as $index => $choice)
+                @php($hidden = in_array($index, $game->hidden_choices ?? [], true))
+                <button name="choice" value="{{ $index }}" @disabled($hidden)
+                    @class([
+                        'group flex min-h-20 items-center gap-4 bg-white px-6 py-4 text-left text-lg sm:min-h-28',
+                        'cursor-pointer hover:bg-black hover:text-white' => ! $hidden,
+                        'cursor-not-allowed text-black/25 line-through' => $hidden,
+                    ])>
+                    <span @class([
+                        'grid size-9 shrink-0 place-items-center border font-display text-sm',
+                        'border-black group-hover:border-white' => ! $hidden,
+                        'border-black/20' => $hidden,
+                    ])>{{ chr(64 + $index) }}</span>
+                    <span>{{ $choice }}</span>
                 </button>
-            </form>
-        @endif
+            @endforeach
+        </form>
     </div>
 </x-layout>

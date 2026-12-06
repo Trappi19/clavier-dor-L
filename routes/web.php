@@ -32,6 +32,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/action', [GameController::class, 'action'])->name('action')->can('update', 'game');
         Route::post('/theme-suivant', [GameController::class, 'nextTheme'])->name('next-theme')->can('update', 'game');
         Route::get('/resultats', [GameController::class, 'results'])->name('results')->can('view', 'game');
+        Route::get('/pdf', [GameController::class, 'pdf'])->name('pdf')->can('view', 'game');
         Route::delete('/', [GameController::class, 'destroy'])->name('destroy')->can('delete', 'game');
     });
 });

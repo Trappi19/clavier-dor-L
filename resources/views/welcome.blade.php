@@ -1,15 +1,33 @@
-<x-layout>
-    <section class="py-8 text-center sm:py-16">
-        <div class="mx-auto mb-6 grid size-20 place-items-center rounded-3xl bg-gold-400 text-4xl text-slate-950 shadow-lg shadow-gold-400/20">⌨</div>
-        <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Clavier <span class="text-gold-400">d'Or</span></h1>
-        <p class="mx-auto mt-4 max-w-xl text-slate-400">
-            5 thèmes, 100 questions, des boss et 7 rôles de développeur.
-            Décroche le Clavier d'Or, sur ordinateur comme sur téléphone.
-        </p>
-        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <a href="{{ route('register') }}" class="btn-primary">Créer un compte</a>
-            <a href="{{ route('login') }}" class="btn-secondary">J'ai déjà un compte</a>
+<x-layout :full="true">
+    <section class="grid border-b border-black lg:grid-cols-2">
+        <div class="flex flex-col justify-between gap-10 bg-brand p-6 sm:p-10 lg:min-h-[calc(100vh-5rem)]">
+            <h1 class="font-display text-5xl leading-[1.05] font-medium tracking-tight sm:text-7xl">
+                Décroche le clavier d'or.
+            </h1>
+            <div>
+                <p class="max-w-md text-lg">
+                    5 thèmes, 100 questions, des boss et 7 rôles de développeur.
+                    Sur ordinateur comme sur téléphone.
+                </p>
+                <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+                    <a href="{{ route('register') }}" class="btn-primary sm:w-64">Créer un compte <x-arrow /></a>
+                    <a href="{{ route('login') }}" class="btn sm:w-64">Se connecter <x-arrow /></a>
+                </div>
+            </div>
         </div>
-        <a href="{{ route('rules') }}" class="mt-6 inline-block text-sm text-slate-400 underline-offset-4 hover:underline">Lire les règles</a>
+
+        <div class="grid grid-cols-2 gap-px border-t border-black bg-black lg:border-t-0 lg:border-l">
+            @foreach ($themes as $theme)
+                <div @class(['flex min-h-36 flex-col justify-between p-5 sm:min-h-48 sm:p-6', 'col-span-2' => $loop->first])
+                     style="background-color: {{ $theme->color() }}">
+                    <span class="text-sm">0{{ $theme->position }}</span>
+                    <span class="font-display text-xl font-medium sm:text-2xl">{{ $theme->name }}</span>
+                </div>
+            @endforeach
+            <a href="{{ route('rules') }}" class="col-span-2 flex min-h-36 flex-col justify-between bg-white p-5 hover:bg-black hover:text-white sm:min-h-48 sm:p-6">
+                <span class="text-sm">Règles</span>
+                <span class="flex items-center justify-between font-display text-xl font-medium sm:text-2xl">Lire <x-arrow class="size-6" /></span>
+            </a>
+        </div>
     </section>
 </x-layout>

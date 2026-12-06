@@ -126,6 +126,17 @@ class GameTest extends TestCase
         $this->get("/parties/{$game->id}")->assertRedirect("/parties/{$game->id}/resultats");
         $this->get("/parties/{$game->id}/resultats")->assertOk()->assertSee('115');
         $this->get('/parties')->assertOk()->assertSee('Historique');
+
+        $pdf = $this->get("/parties/{$game->id}/pdf");
+        $pdf->assertOk()->assertHeader('content-type', 'application/pdf');
+        $this->assertStringStartsWith('%PDF', $pdf->getContent());
+        file_put_contents(storage_path('app/test-export.pdf'), $pdf->getContent());
+    }
+
+    public function test_pdf_is_not_available_before_the_end(): void
+    {
+        $game = $this->newGame();
+        $this->get("/parties/{$game->id}/pdf")->assertRedirect("/parties/{$game->id}");
     }
 
     public function test_cannot_access_other_users_game(): void
@@ -135,6 +146,7 @@ class GameTest extends TestCase
 
         $this->actingAs($other)->get("/parties/{$game->id}")->assertForbidden();
         $this->actingAs($other)->post("/parties/{$game->id}/reponse", ['choice' => 1, 'question_id' => 1])->assertForbidden();
+        $this->actingAs($other)->get("/parties/{$game->id}/pdf")->assertForbidden();
     }
 
     // ---------------------------------------------------------------- Rôles

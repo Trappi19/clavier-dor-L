@@ -7,9 +7,12 @@ use App\Models\Question;
 use App\Models\Role;
 use App\Models\Theme;
 use App\Services\GameService;
+use Barryvdh\DomPDF\Facade\Pdf;
 use DomainException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -147,6 +150,27 @@ class GameController extends Controller
             'themes' => Theme::orderBy('position')->get(),
             'correctByTheme' => $stats,
         ]);
+    }
+
+    /** Export PDF des scores d'une partie terminée. */
+    public function pdf(Game $game): Response|RedirectResponse
+    {
+        if (! $game->isFinished()) {
+            return redirect()->route('games.show', $game);
+        }
+
+        $game->load(['role', 'user']);
+        $answers = $game->answers()->with('question')->orderBy('id')->get()->groupBy('theme_position');
+
+        $pdf = Pdf::loadView('games.pdf', [
+            'game' => $game,
+            'themes' => Theme::orderBy('position')->get(),
+            'answers' => $answers,
+        ])->setPaper('a4');
+
+        $filename = 'clavier-dor-'.Str::slug($game->player_name).'-'.$game->finished_at->format('Y-m-d').'.pdf';
+
+        return $pdf->download($filename);
     }
 
     public function destroy(Game $game): RedirectResponse

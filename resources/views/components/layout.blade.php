@@ -1,63 +1,65 @@
-@props(['title' => null])
+@props(['title' => null, 'full' => false])
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#020617">
+    <meta name="theme-color" content="#ffffff">
     <title>{{ $title ? $title.' · ' : '' }}Clavier d'Or</title>
+    @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-full bg-slate-950 font-sans text-slate-100 antialiased">
-    <header class="sticky top-0 z-20 border-b border-slate-800 bg-slate-950/90 backdrop-blur">
-        <nav class="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-3">
-            <a href="{{ route('home') }}" class="flex items-center gap-2 text-lg font-bold tracking-tight">
-                <span class="grid size-8 place-items-center rounded-lg bg-gold-400 text-sm text-slate-950">⌨</span>
-                <span>Clavier <span class="text-gold-400">d'Or</span></span>
+<body class="flex min-h-full flex-col bg-white font-sans text-black antialiased">
+    <header class="sticky top-0 z-20 border-b border-black bg-white">
+        <nav class="flex h-16 items-stretch sm:h-20">
+            <a href="{{ route('home') }}" class="flex items-center px-4 font-display text-xl font-semibold tracking-tight sm:px-6 sm:text-2xl">
+                clavier d'or<span class="text-brand">.</span>
             </a>
 
-            @auth
-                {{-- Menu desktop --}}
-                <div class="hidden items-center gap-1 text-sm sm:flex">
-                    <a href="{{ route('games.create') }}" class="rounded-lg px-3 py-2 hover:bg-slate-800">Jouer</a>
-                    <a href="{{ route('games.index') }}" class="rounded-lg px-3 py-2 hover:bg-slate-800">Mes parties</a>
-                    <a href="{{ route('rules') }}" class="rounded-lg px-3 py-2 hover:bg-slate-800">Règles</a>
-                    <form method="POST" action="{{ route('logout') }}">
+            <div class="ml-auto flex items-stretch">
+                @auth
+                    <a href="{{ route('games.create') }}" class="hidden items-center border-l border-black px-6 hover:bg-black hover:text-white md:flex">Jouer</a>
+                    <a href="{{ route('games.index') }}" class="hidden items-center border-l border-black px-6 hover:bg-black hover:text-white md:flex">Mes parties</a>
+                    <a href="{{ route('rules') }}" class="hidden items-center border-l border-black px-6 hover:bg-black hover:text-white md:flex">Règles</a>
+                    <form method="POST" action="{{ route('logout') }}" class="hidden md:flex">
                         @csrf
-                        <button class="rounded-lg px-3 py-2 text-slate-400 hover:bg-slate-800 hover:text-slate-100">Déconnexion</button>
+                        <button class="flex cursor-pointer items-center border-l border-black px-6 text-black/60 hover:bg-black hover:text-white">Déconnexion</button>
                     </form>
-                </div>
 
-                {{-- Menu mobile --}}
-                <details class="relative sm:hidden">
-                    <summary class="list-none rounded-lg border border-slate-700 px-3 py-2 text-sm">Menu ☰</summary>
-                    <div class="absolute right-0 mt-2 w-48 overflow-hidden rounded-xl border border-slate-700 bg-slate-900 shadow-xl">
-                        <a href="{{ route('games.create') }}" class="block px-4 py-3 hover:bg-slate-800">Jouer</a>
-                        <a href="{{ route('games.index') }}" class="block px-4 py-3 hover:bg-slate-800">Mes parties</a>
-                        <a href="{{ route('rules') }}" class="block px-4 py-3 hover:bg-slate-800">Règles</a>
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button class="block w-full px-4 py-3 text-left text-slate-400 hover:bg-slate-800">Déconnexion</button>
-                        </form>
-                    </div>
-                </details>
-            @else
-                <div class="flex items-center gap-1 text-sm">
-                    <a href="{{ route('login') }}" class="rounded-lg px-3 py-2 hover:bg-slate-800">Connexion</a>
-                    <a href="{{ route('register') }}" class="rounded-lg bg-gold-400 px-3 py-2 font-semibold text-slate-950 hover:bg-gold-300">Inscription</a>
-                </div>
-            @endauth
+                    {{-- Menu mobile --}}
+                    <details class="group relative flex md:hidden">
+                        <summary class="flex cursor-pointer list-none items-center gap-2 border-l border-black px-5">
+                            <span class="group-open:hidden">Menu</span><span class="hidden group-open:inline">Fermer</span>
+                        </summary>
+                        <div class="fixed inset-x-0 top-16 border-b border-black bg-white">
+                            <a href="{{ route('games.create') }}" class="flex items-center justify-between border-b border-black px-4 py-5 font-display text-lg">Jouer <x-arrow /></a>
+                            <a href="{{ route('games.index') }}" class="flex items-center justify-between border-b border-black px-4 py-5 font-display text-lg">Mes parties <x-arrow /></a>
+                            <a href="{{ route('rules') }}" class="flex items-center justify-between border-b border-black px-4 py-5 font-display text-lg">Règles <x-arrow /></a>
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button class="w-full px-4 py-5 text-left text-black/60">Déconnexion</button>
+                            </form>
+                        </div>
+                    </details>
+                @else
+                    <a href="{{ route('login') }}" class="flex items-center border-l border-black px-4 hover:bg-black hover:text-white sm:px-6">Connexion</a>
+                    <a href="{{ route('register') }}" class="flex items-center border-l border-black bg-brand px-4 hover:bg-black hover:text-white sm:px-6">Inscription</a>
+                @endauth
+            </div>
         </nav>
     </header>
 
-    <main class="mx-auto w-full max-w-4xl px-4 py-6 sm:py-10">
-        @if (session('status'))
-            <div class="mb-5 rounded-xl border border-emerald-800 bg-emerald-950/50 px-4 py-3 text-sm text-emerald-300">{{ session('status') }}</div>
-        @endif
-        @if (session('error'))
-            <div class="mb-5 rounded-xl border border-red-800 bg-red-950/50 px-4 py-3 text-sm text-red-300">{{ session('error') }}</div>
-        @endif
+    @if (session('status') || session('error'))
+        <div @class([
+            'border-b border-black px-4 py-3 text-sm font-medium sm:px-6',
+            'bg-lime' => session('status'),
+            'bg-coral' => session('error'),
+        ])>
+            {{ session('status') ?? session('error') }}
+        </div>
+    @endif
 
+    <main @class(['flex-1', 'mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12' => ! $full])>
         {{ $slot }}
     </main>
 </body>

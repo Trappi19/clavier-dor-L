@@ -1,40 +1,44 @@
-<x-layout title="Accueil">
-    <h1 class="text-2xl font-bold sm:text-3xl">Salut {{ auth()->user()->name }} 👋</h1>
-    <p class="mt-1 text-slate-400">Prêt à décrocher le Clavier d'Or ?</p>
+<x-layout title="Accueil" :full="true">
+    <section class="border-b border-black p-6 sm:p-10">
+        <p class="text-sm uppercase tracking-widest">Bonjour {{ auth()->user()->name }}</p>
+        <h1 class="mt-3 font-display text-4xl leading-tight font-medium tracking-tight sm:text-6xl">Prêt à jouer ?</h1>
+    </section>
 
-    <div class="mt-6 grid gap-4 sm:grid-cols-2">
-        <a href="{{ route('games.create') }}" class="card group block transition hover:border-gold-400">
-            <div class="text-3xl">🎮</div>
-            <h2 class="mt-3 text-lg font-semibold group-hover:text-gold-400">Nouvelle partie</h2>
-            <p class="mt-1 text-sm text-slate-400">Choisis ton pseudo et ton rôle.</p>
+    <section class="grid gap-px bg-black sm:grid-cols-2 lg:grid-cols-4">
+        <a href="{{ route('games.create') }}" class="group flex min-h-40 sm:min-h-52 flex-col justify-between bg-brand p-6 hover:bg-black hover:text-white">
+            <span class="text-sm uppercase tracking-widest">Jouer</span>
+            <span class="flex items-end justify-between font-display text-2xl font-medium">Nouvelle partie <x-arrow class="size-7" /></span>
         </a>
 
         @if ($lastGame)
-            <a href="{{ route('games.show', $lastGame) }}" class="card group block transition hover:border-gold-400">
-                <div class="text-3xl">▶️</div>
-                <h2 class="mt-3 text-lg font-semibold group-hover:text-gold-400">Reprendre</h2>
-                <p class="mt-1 text-sm text-slate-400">
-                    {{ $lastGame->player_name }} · Thème {{ $lastGame->current_theme }}/5 · {{ $lastGame->total_score }} pts
-                </p>
+            <a href="{{ route('games.show', $lastGame) }}" class="flex min-h-40 sm:min-h-52 flex-col justify-between bg-lime p-6 hover:bg-black hover:text-white">
+                <span class="text-sm uppercase tracking-widest">Reprendre</span>
+                <span>
+                    <span class="block font-display text-2xl font-medium">{{ $lastGame->player_name }}</span>
+                    <span class="mt-1 flex items-center justify-between text-sm">
+                        Thème {{ $lastGame->current_theme }}/5 · {{ $lastGame->total_score }} pts <x-arrow class="size-7" />
+                    </span>
+                </span>
             </a>
         @else
-            <a href="{{ route('rules') }}" class="card group block transition hover:border-gold-400">
-                <div class="text-3xl">📜</div>
-                <h2 class="mt-3 text-lg font-semibold group-hover:text-gold-400">Règles du jeu</h2>
-                <p class="mt-1 text-sm text-slate-400">Points, boss et rôles.</p>
+            <a href="{{ route('rules') }}" class="flex min-h-40 sm:min-h-52 flex-col justify-between bg-lime p-6 hover:bg-black hover:text-white">
+                <span class="text-sm uppercase tracking-widest">Règles</span>
+                <span class="flex items-end justify-between font-display text-2xl font-medium">Comment jouer <x-arrow class="size-7" /></span>
             </a>
         @endif
 
-        <a href="{{ route('games.index') }}" class="card group block transition hover:border-gold-400">
-            <div class="text-3xl">🗂️</div>
-            <h2 class="mt-3 text-lg font-semibold group-hover:text-gold-400">Mes parties</h2>
-            <p class="mt-1 text-sm text-slate-400">{{ $inProgressCount }} en cours · historique des scores</p>
+        <a href="{{ route('games.index') }}" class="flex min-h-40 sm:min-h-52 flex-col justify-between bg-white p-6 hover:bg-black hover:text-white">
+            <span class="text-sm uppercase tracking-widest">Mes parties</span>
+            <span class="flex items-end justify-between">
+                <span><span class="block font-display text-5xl font-medium">{{ $inProgressCount }}</span><span class="text-sm">en cours</span></span>
+                <x-arrow class="size-7" />
+            </span>
         </a>
 
-        <div class="card">
-            <div class="text-3xl">🏆</div>
-            <h2 class="mt-3 text-lg font-semibold">Meilleur score</h2>
-            <p class="mt-1 text-2xl font-bold text-gold-400">{{ $bestScore ?? '—' }} <span class="text-sm font-normal text-slate-400">pts</span></p>
+        <div class="flex min-h-40 sm:min-h-52 flex-col justify-between bg-sun p-6">
+            <span class="text-sm uppercase tracking-widest">Meilleur score</span>
+            <span><span class="block font-display text-5xl font-medium">{{ $bestScore ?? '—' }}</span><span class="text-sm">points</span></span>
         </div>
-    </div>
+    </section>
+    <div class="border-b border-black"></div>
 </x-layout>
