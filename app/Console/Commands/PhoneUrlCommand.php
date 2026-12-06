@@ -14,7 +14,8 @@ class PhoneUrlCommand extends Command
     public function handle(): int
     {
         $ips = collect(gethostbynamel(gethostname()) ?: [])
-            ->reject(fn (string $ip) => str_starts_with($ip, '127.'))
+            // 127.x = la machine elle-même, 169.254.x = adresse auto sans réseau
+            ->reject(fn (string $ip) => str_starts_with($ip, '127.') || str_starts_with($ip, '169.254.'))
             ->values();
 
         $this->newLine();
