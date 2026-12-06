@@ -1,0 +1,2732 @@
+[
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Quelle est la capitale de la France ?",
+  "choices": [
+   "Berlin",
+   "Paris",
+   "Londres",
+   "Rome"
+  ],
+  "correct": 2,
+  "hint": "Ville lumière traversée par la Seine"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Quel élément chimique a pour symbole O ?",
+  "choices": [
+   "Or",
+   "Oxygène",
+   "Hydrogène",
+   "Carbone"
+  ],
+  "correct": 2,
+  "hint": "Gaz indispensable à la respiration"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Combien de continents y a-t-il sur Terre ?",
+  "choices": [
+   "6",
+   "7",
+   "5",
+   "8"
+  ],
+  "correct": 2,
+  "hint": "On en compte officiellement sept"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Qui a écrit \"Le Petit Prince\" ?",
+  "choices": [
+   "Victor Hugo",
+   "Antoine de Saint-Exupéry",
+   "Molière",
+   "Albert Camus"
+  ],
+  "correct": 2,
+  "hint": "Écrivain et aviateur français"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Quelle est la langue la plus parlée dans le monde ?",
+  "choices": [
+   "Mandarin",
+   "Anglais",
+   "Espagnol",
+   "Hindi"
+  ],
+  "correct": 1,
+  "hint": "Langue la plus parlée en Chine"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Quel est le plus grand océan du monde ?",
+  "choices": [
+   "Océan Indien",
+   "Océan Pacifique",
+   "Océan Atlantique",
+   "Océan Arctique"
+  ],
+  "correct": 2,
+  "hint": "Il sépare principalement l'Asie de l'Amérique"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "En quelle année a eu lieu la chute du mur de Berlin ?",
+  "choices": [
+   "1979",
+   "1991",
+   "1989",
+   "1969"
+  ],
+  "correct": 3,
+  "hint": "Fin symbolique de la guerre froide"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Combien de couleurs y a-t-il dans un arc-en-ciel ?",
+  "choices": [
+   "5",
+   "7",
+   "8",
+   "6"
+  ],
+  "correct": 2,
+  "hint": "On les apprend souvent avec un moyen mnémotechnique"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Quelle planète est surnommée la planète rouge ?",
+  "choices": [
+   "Mars",
+   "Saturne",
+   "Jupiter",
+   "Vénus"
+  ],
+  "correct": 1,
+  "hint": "Planète voisine souvent visée par les missions spatiales"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Quelle est la monnaie officielle du Japon ?",
+  "choices": [
+   "Euro",
+   "Yen",
+   "Won",
+   "Dollar"
+  ],
+  "correct": 2,
+  "hint": "Monnaie dont le symbole ressemble à un Y barré"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Qui a peint la Joconde ?",
+  "choices": [
+   "Raphaël",
+   "Monet",
+   "Michel-Ange",
+   "Léonard de Vinci"
+  ],
+  "correct": 4,
+  "hint": "Tableau emblématique exposé au Louvre"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Quel est le plus grand pays du monde par superficie ?",
+  "choices": [
+   "Russie",
+   "Canada",
+   "États-Unis",
+   "Chine"
+  ],
+  "correct": 1,
+  "hint": "Il s'étend sur l'Europe et l'Asie"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Quelle est la capitale de l’Australie ?",
+  "choices": [
+   "Melbourne",
+   "Sydney",
+   "Canberra",
+   "Adélaïde"
+  ],
+  "correct": 3,
+  "hint": "Ce n'est ni Sydney ni Melbourne"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Quel est le nom de la plus haute montagne du monde ?",
+  "choices": [
+   "K2",
+   "Everest",
+   "Mont Blanc",
+   "Kilimandjaro"
+  ],
+  "correct": 2,
+  "hint": "Sommet de plus de 8 000 mètres dans l'Himalaya"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "En quelle année l’homme a-t-il marché sur la Lune pour la première fois ?",
+  "choices": [
+   "1979",
+   "1969",
+   "1959",
+   "1989"
+  ],
+  "correct": 2,
+  "hint": "Mission Apollo 11"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Quel est le symbole chimique de l’or ?",
+  "choices": [
+   "Cu",
+   "Ag",
+   "Au",
+   "Fe"
+  ],
+  "correct": 3,
+  "hint": "Abréviation issue du mot latin \"aurum\""
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Qui a écrit \"Les Misérables\" ?",
+  "choices": [
+   "Balzac",
+   "Victor Hugo",
+   "Zola",
+   "Flaubert"
+  ],
+  "correct": 2,
+  "hint": "Grand écrivain français du XIXe siècle"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Quel est le nom du phénomène d’odeur de terre après la pluie ?",
+  "choices": [
+   "Mistral",
+   "Sirocco",
+   "Pétrichor",
+   "Alizé"
+  ],
+  "correct": 3,
+  "hint": "Nom scientifique de l'odeur après un orage"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Combien y a‑t‑il de langues officielles dans l’Union européenne (après le Brexit) ?",
+  "choices": [
+   "20",
+   "24",
+   "27",
+   "30"
+  ],
+  "correct": 2,
+  "hint": "Un peu plus de vingt mais moins de trente"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "En quelle année Albert Einstein est‑il mort ?",
+  "choices": [
+   "1940",
+   "1950",
+   "1955",
+   "1960"
+  ],
+  "correct": 3,
+  "hint": "Décès au milieu des années 1950"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Quel pays a offert la Statue de la Liberté aux États-Unis ?",
+  "choices": [
+   "Royaume-Uni",
+   "France",
+   "Espagne",
+   "Italie"
+  ],
+  "correct": 2,
+  "hint": "Cadeau d’amitié venu d’Europe"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Quel est le plus petit os du corps humain ?",
+  "choices": [
+   "Étrier",
+   "Fémur",
+   "Humérus",
+   "Tibia"
+  ],
+  "correct": 1,
+  "hint": "Il se trouve dans l’oreille"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Quel scientifique a formulé la loi de la gravitation universelle ?",
+  "choices": [
+   "Albert Einstein",
+   "Isaac Newton",
+   "Nikola Tesla",
+   "Galilée"
+  ],
+  "correct": 2,
+  "hint": "La légende parle d’une pomme"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Quelle planète du système solaire est la plus grande ?",
+  "choices": [
+   "Mars",
+   "Saturne",
+   "Jupiter",
+   "Uranus"
+  ],
+  "correct": 3,
+  "hint": "Géante gazeuse célèbre pour sa grande tache rouge"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Quelle est la capitale de l’Argentine ?",
+  "choices": [
+   "Buenos Aires",
+   "Lima",
+   "Bogota",
+   "Santiago"
+  ],
+  "correct": 1,
+  "hint": "Grande ville d’Amérique du Sud connue pour le tango"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Quel métal liquide trouve-t-on à température ambiante ?",
+  "choices": [
+   "Mercure",
+   "Plomb",
+   "Aluminium",
+   "Étain"
+  ],
+  "correct": 1,
+  "hint": "Élément chimique aussi nommé comme une planète"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Qui a découvert la pénicilline ?",
+  "choices": [
+   "Louis Pasteur",
+   "Alexander Fleming",
+   "Marie Curie",
+   "Jonas Salk"
+  ],
+  "correct": 2,
+  "hint": "Découverte médicale accidentelle en laboratoire"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Dans quel pays se trouve la ville de Marrakech ?",
+  "choices": [
+   "Algérie",
+   "Maroc",
+   "Tunisie",
+   "Égypte"
+  ],
+  "correct": 2,
+  "hint": "Pays du Maghreb voisin de l’Algérie"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Quel est le plus grand mammifère du monde ?",
+  "choices": [
+   "Éléphant",
+   "Baleine bleue",
+   "Girafe",
+   "Orque"
+  ],
+  "correct": 2,
+  "hint": "Animal marin géant"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Quelle est la devise officielle de l’Union européenne ?",
+  "choices": [
+   "Liberté et égalité",
+   "Unie dans la diversité",
+   "In varietate concordia",
+   "Paix et unité"
+  ],
+  "correct": 2,
+  "hint": "Elle évoque l’unité malgré les différences"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Quel organe du corps humain produit l’insuline ?",
+  "choices": [
+   "Foie",
+   "Pancréas",
+   "Rein",
+   "Rate"
+  ],
+  "correct": 2,
+  "hint": "Organe lié aussi à la digestion"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Quel est le plus long os du corps humain ?",
+  "choices": [
+   "Fémur",
+   "Humérus",
+   "Tibia",
+   "Péroné"
+  ],
+  "correct": 1,
+  "hint": "Os principal de la cuisse"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Qui a peint \"La Nuit étoilée\" ?",
+  "choices": [
+   "Claude Monet",
+   "Pablo Picasso",
+   "Salvador Dalí",
+   "Vincent van Gogh"
+  ],
+  "correct": 4,
+  "hint": "Peintre néerlandais à l’oreille célèbre"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Quel est le nom de l’étoile au centre du système solaire ?",
+  "choices": [
+   "Sirius",
+   "Polaris",
+   "Soleil",
+   "Alpha du Centaure"
+  ],
+  "correct": 3,
+  "hint": "Sans elle, pas de jour sur Terre"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Quelle mer sépare l’Europe de l’Afrique à l’ouest de l’Italie ?",
+  "choices": [
+   "Mer du Nord",
+   "Mer Noire",
+   "Mer Caspienne",
+   "Mer Méditerranée"
+  ],
+  "correct": 4,
+  "hint": "Mer intérieure bordée par plusieurs pays du sud"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Quel gaz les plantes absorbent-elles principalement pour la photosynthèse ?",
+  "choices": [
+   "Oxygène",
+   "Hydrogène",
+   "Dioxyde de carbone",
+   "Azote"
+  ],
+  "correct": 3,
+  "hint": "Gaz rejeté par la respiration humaine"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Quelle est la capitale de la Suède ?",
+  "choices": [
+   "Oslo",
+   "Copenhague",
+   "Stockholm",
+   "Helsinki"
+  ],
+  "correct": 3,
+  "hint": "Capitale scandinave construite sur des îles"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Qui a écrit \"L’Odyssée\" ?",
+  "choices": [
+   "Hésiode",
+   "Homère",
+   "Platon",
+   "Sophocle"
+  ],
+  "correct": 2,
+  "hint": "Auteur grec antique aussi lié à l’Iliade"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Quel est le principal composant du verre classique ?",
+  "choices": [
+   "Silice",
+   "Argile",
+   "Calcaire",
+   "Graphite"
+  ],
+  "correct": 1,
+  "hint": "On la trouve notamment dans le sable"
+ },
+ {
+  "theme": 1,
+  "type": "normal",
+  "text": "Quelle invention est attribuée à Johannes Gutenberg ?",
+  "choices": [
+   "Imprimerie",
+   "Machine à vapeur",
+   "Boussole",
+   "Téléphone"
+  ],
+  "correct": 1,
+  "hint": "Elle a révolutionné la diffusion des livres"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel groupe a chanté Bohemian Rhapsody ?",
+  "choices": [
+   "Nirvana",
+   "ACDC",
+   "Queen",
+   "The Beatles"
+  ],
+  "correct": 3,
+  "hint": "Groupe de rock britannique mene par Freddie Mercury"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel style de musique est originaire de Jamaique ?",
+  "choices": [
+   "Ska",
+   "Reggae",
+   "Blues",
+   "Rock"
+  ],
+  "correct": 2,
+  "hint": "Genre tres associe a Bob Marley"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Dans quelle ville est ne Elvis Presley ?",
+  "choices": [
+   "Memphis",
+   "Dallas",
+   "Detroit",
+   "Nashville"
+  ],
+  "correct": 1,
+  "hint": "Ville du Tennessee aux Etats Unis"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel style musical est associe a Bob Marley ?",
+  "choices": [
+   "Blues",
+   "Jazz",
+   "Rock",
+   "Reggae"
+  ],
+  "correct": 4,
+  "hint": "Genre ne en Jamaique dans les annees 60"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Qui est surnomme The King of Pop ?",
+  "choices": [
+   "Prince",
+   "Michael Jackson",
+   "Elvis Presley",
+   "Freddie Mercury"
+  ],
+  "correct": 2,
+  "hint": "Chanteur de l album Thriller"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel instrument est joue par un guitariste ?",
+  "choices": [
+   "Saxophone",
+   "Guitare",
+   "Piano",
+   "Trompette"
+  ],
+  "correct": 2,
+  "hint": "Instrument a cordes pincees"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quelle chanteuse est connue pour la chanson Hello ?",
+  "choices": [
+   "Rihanna",
+   "Adele",
+   "Beyonce",
+   "Lady Gaga"
+  ],
+  "correct": 2,
+  "hint": "Chanteuse britannique a la voix puissante"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel genre musical est le jazz ?",
+  "choices": [
+   "Rock",
+   "Musique improvisee",
+   "Pop",
+   "Classique"
+  ],
+  "correct": 2,
+  "hint": "Style ne aux Etats Unis tres lie au swing"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel compositeur est celebre pour ses symphonies et sa 5eme symphonie ?",
+  "choices": [
+   "Bach",
+   "Ludwig van Beethoven",
+   "Vivaldi",
+   "Mozart"
+  ],
+  "correct": 2,
+  "hint": "Compositeur allemand devenu sourd"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel groupe a popularise la chanson Smells Like Teen Spirit ?",
+  "choices": [
+   "Queen",
+   "Nirvana",
+   "U2",
+   "Muse"
+  ],
+  "correct": 2,
+  "hint": "Groupe de grunge originaire de Seattle"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel est le principal instrument d'un orchestre classique ?",
+  "choices": [
+   "Piano",
+   "Violon",
+   "Guitare",
+   "Flute"
+  ],
+  "correct": 2,
+  "hint": "Instrument a cordes joue avec un archet"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Qui a chante Like a Rolling Stone ?",
+  "choices": [
+   "John Lennon",
+   "Jim Morrison",
+   "David Bowie",
+   "Bob Dylan"
+  ],
+  "correct": 4,
+  "hint": "Auteur compositeur americain connu pour ses textes"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quelle chanteuse est surnommee The Queen of Soul ?",
+  "choices": [
+   "Whitney Houston",
+   "Aretha Franklin",
+   "Adele",
+   "Mariah Carey"
+  ],
+  "correct": 2,
+  "hint": "Interprette du tube Respect"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel instrument se joue avec un archet ?",
+  "choices": [
+   "Contrebasse",
+   "Violon",
+   "Guitare",
+   "Violoncelle"
+  ],
+  "correct": 2,
+  "hint": "Instrument a quatre cordes tres utilise en classique"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel style musical vient du sud des Etats Unis et melange blues et gospel ?",
+  "choices": [
+   "Jazz",
+   "Rap",
+   "Soul",
+   "Pop"
+  ],
+  "correct": 3,
+  "hint": "Son nom signifie aussi ame en anglais"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel est le prenom de l'artiste connu sous le nom de Prince ?",
+  "choices": [
+   "Elvis Presley",
+   "Prince",
+   "Freddie Mercury",
+   "Michael Jackson"
+  ],
+  "correct": 2,
+  "hint": "Il a parfois utilise un symbole comme nom"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quelle danse accompagne souvent la musique salsa ?",
+  "choices": [
+   "Salsa",
+   "Tango",
+   "Valse",
+   "Rock"
+  ],
+  "correct": 1,
+  "hint": "Danse latine pratiquee en couple"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel compositeur est l auteur du theme principal de Jurassic Park ?",
+  "choices": [
+   "Hans Zimmer",
+   "John Williams",
+   "Ennio Morricone",
+   "Howard Shore"
+  ],
+  "correct": 2,
+  "hint": "Compositeur aussi de Star Wars et Harry Potter"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel groupe a sorti l album Abbey Road en 1969 ?",
+  "choices": [
+   "The Rolling Stones",
+   "Pink Floyd",
+   "The Beatles",
+   "The Who"
+  ],
+  "correct": 3,
+  "hint": "Groupe de rock legendaire de Liverpool"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "A quelle chanteuse doit on les tubes Dont Stop the Music SM et Disturbia ?",
+  "choices": [
+   "Beyonce",
+   "Rihanna",
+   "Lady Gaga",
+   "Katy Perry"
+  ],
+  "correct": 2,
+  "hint": "Chanteuse originaire de la Barbade"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel groupe a compose l album The Dark Side of the Moon ?",
+  "choices": [
+   "Pink Floyd",
+   "The Beatles",
+   "Led Zeppelin",
+   "ACDC"
+  ],
+  "correct": 1,
+  "hint": "Groupe de rock britannique connu pour ses pochettes psychédeliques"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel chanteur interprète la chanson Thriller ?",
+  "choices": [
+   "Prince",
+   "Michael Jackson",
+   "James Brown",
+   "Stevie Wonder"
+  ],
+  "correct": 2,
+  "hint": "Clip celebre avec des zombies"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel instrument principal joue un pianiste ?",
+  "choices": [
+   "Piano",
+   "Guitare",
+   "Batterie",
+   "Violon"
+  ],
+  "correct": 1,
+  "hint": "Instrument a touches noires et blanches"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel chanteur canadien est connu pour la chanson Blinding Lights ?",
+  "choices": [
+   "Drake",
+   "Justin Bieber",
+   "The Weeknd",
+   "Shawn Mendes"
+  ],
+  "correct": 3,
+  "hint": "Artiste canadien au pseudo avec un e manque"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel groupe de rock est originaire de la ville de Dublin ?",
+  "choices": [
+   "Coldplay",
+   "Radiohead",
+   "The Rolling Stones",
+   "U2"
+  ],
+  "correct": 4,
+  "hint": "Groupe dont le chanteur est Bono"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel style de musique est principalement associe aux discotheques des annees 1970 ?",
+  "choices": [
+   "Rock",
+   "Disco",
+   "Jazz",
+   "Classique"
+  ],
+  "correct": 2,
+  "hint": "Genre represente par le film Saturday Night Fever"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel compositeur a ecrit la celebre piece Au clair de la lune ?",
+  "choices": [
+   "Mozart",
+   "Beethoven",
+   "Traditionnel",
+   "Chopin"
+  ],
+  "correct": 3,
+  "hint": "Chanson enfantine d auteur inconnu"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel artiste francais a interprete la chanson Ne me quitte pas ?",
+  "choices": [
+   "Georges Brassens",
+   "Jacques Brel",
+   "Charles Aznavour",
+   "Renaud"
+  ],
+  "correct": 2,
+  "hint": "Chanteur belge tres emblematique de la chanson francaise"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel groupe est connu pour la chanson Hotel California ?",
+  "choices": [
+   "Eagles",
+   "Bon Jovi",
+   "Journey",
+   "Scorpions"
+  ],
+  "correct": 1,
+  "hint": "Groupe de rock americain des annees 1970"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel instrument utilise des pedales et des cordes frappees ?",
+  "choices": [
+   "Piano",
+   "Guitare",
+   "Harpe",
+   "Accordeon"
+  ],
+  "correct": 1,
+  "hint": "On le trouve souvent dans les salles de concert"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel DJ francais est connu pour les titres Titanium et Memories ?",
+  "choices": [
+   "Martin Garrix",
+   "David Guetta",
+   "DJ Snake",
+   "Bob Sinclar"
+  ],
+  "correct": 2,
+  "hint": "DJ francais tres connu a l international"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel chanteur du groupe Queen est decede en 1991 ?",
+  "choices": [
+   "Brian May",
+   "Freddie Mercury",
+   "Roger Taylor",
+   "John Deacon"
+  ],
+  "correct": 2,
+  "hint": "Chanteur au style tres flamboyant"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel genre musical est principalement interprete par un orchestre symphonique ?",
+  "choices": [
+   "Rock",
+   "Musique classique",
+   "Rap",
+   "Reggae"
+  ],
+  "correct": 2,
+  "hint": "On l entend souvent dans les salles de concert et au cinema"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel groupe de pop suedois est connu pour la chanson Dancing Queen ?",
+  "choices": [
+   "ABBA",
+   "Roxette",
+   "Aqua",
+   "Europe"
+  ],
+  "correct": 1,
+  "hint": "Groupe compose de deux hommes et deux femmes"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel instrument a vent est souvent utilise dans le jazz et les fanfares ?",
+  "choices": [
+   "Trompette",
+   "Clarinette",
+   "Saxophone",
+   "Tuba"
+  ],
+  "correct": 3,
+  "hint": "Instrument a anche souvent dore"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel rappeur americain a sorti l album The Marshall Mathers LP ?",
+  "choices": [
+   "Eminem",
+   "Jay Z",
+   "Kanye West",
+   "50 Cent"
+  ],
+  "correct": 1,
+  "hint": "Son vrai nom est Marshall Mathers"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel artiste francais est connu pour la chanson Formidable ?",
+  "choices": [
+   "Maitre Gims",
+   "Stromae",
+   "Orelsan",
+   "Soprano"
+  ],
+  "correct": 2,
+  "hint": "Chanteur belgo rwandais egalement connu pour Papaoutai"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel instrument de musique compte generalement quatre cordes et se tient sous le menton ?",
+  "choices": [
+   "Violon",
+   "Contrebasse",
+   "Violoncelle",
+   "Alto"
+  ],
+  "correct": 1,
+  "hint": "Instrument phare des orchestres classiques"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel groupe detient le record du plus grand nombre de concerts au stade Wembley dans les annees 1980 ?",
+  "choices": [
+   "Queen",
+   "The Police",
+   "U2",
+   "Genesis"
+  ],
+  "correct": 1,
+  "hint": "Groupe de Freddie Mercury"
+ },
+ {
+  "theme": 2,
+  "type": "normal",
+  "text": "Quel chanteur britannique est connu pour la chanson Shape of You ?",
+  "choices": [
+   "Sam Smith",
+   "Ed Sheeran",
+   "Harry Styles",
+   "Lewis Capaldi"
+  ],
+  "correct": 2,
+  "hint": "Chanteur roux jouant souvent de la guitare"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Qui a realise le film Titanic ?",
+  "choices": [
+   "Steven Spielberg",
+   "James Cameron",
+   "Quentin Tarantino",
+   "George Lucas"
+  ],
+  "correct": 2,
+  "hint": "Realisateur celebre aussi pour Avatar"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Quel personnage est le heros du film Inception ?",
+  "choices": [
+   "Cobb",
+   "Bruce",
+   "Jack",
+   "Maximus"
+  ],
+  "correct": 1,
+  "hint": "Il partage son nom avec un reveur interprete par Leonardo DiCaprio"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Dans quel film trouve t on le personnage Forrest Gump ?",
+  "choices": [
+   "Gladiator",
+   "Forrest Gump",
+   "Le Parrain",
+   "Titanic"
+  ],
+  "correct": 2,
+  "hint": "Film ou le heros repete souvent la vie c est comme une boite de chocolats"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Quelle actrice incarne l heroine dans le film Wonder Woman de 2017 ?",
+  "choices": [
+   "Gal Gadot",
+   "Scarlett Johansson",
+   "Emma Watson",
+   "Jennifer Lawrence"
+  ],
+  "correct": 1,
+  "hint": "Actrice israélienne egalement mannequin"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Quel film a gagne l Oscar du meilleur film a la ceremonie de 1995 pour les films de 1994 ?",
+  "choices": [
+   "Pulp Fiction",
+   "Forrest Gump",
+   "Braveheart",
+   "Shawshank Redemption"
+  ],
+  "correct": 2,
+  "hint": "Film realise par Robert Zemeckis"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Quel realisateur est celebre pour les films Pulp Fiction et Kill Bill ?",
+  "choices": [
+   "Christopher Nolan",
+   "Martin Scorsese",
+   "Quentin Tarantino",
+   "James Cameron"
+  ],
+  "correct": 3,
+  "hint": "Realisateur aime pour ses dialogues et sa violence stylisee"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Quel est le nom du sorcier principal dans la saga Harry Potter ?",
+  "choices": [
+   "Harry Potter",
+   "Draco Malfoy",
+   "Hermione Granger",
+   "Ron Weasley"
+  ],
+  "correct": 1,
+  "hint": "Eleve de Poudlard a lunettes"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Quel studio a realise le film d animation Toy Story ?",
+  "choices": [
+   "Sony Pictures",
+   "Pixar",
+   "Disney",
+   "DreamWorks"
+  ],
+  "correct": 2,
+  "hint": "Studio appartenant a Disney"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Dans quel film apparait le clown malefique appele Pennywise ?",
+  "choices": [
+   "Conjuring",
+   "Ca",
+   "Shining",
+   "Carrie"
+  ],
+  "correct": 2,
+  "hint": "Adaptation d un roman de Stephen King"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Quel acteur joue le capitaine Jack Sparrow dans la saga Pirates des Caraibes ?",
+  "choices": [
+   "Tom Cruise",
+   "Johnny Depp",
+   "Leonardo DiCaprio",
+   "Brad Pitt"
+  ],
+  "correct": 2,
+  "hint": "Acteur americain connu pour de nombreux roles excentriques"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Dans quel film trouve t on le personnage Hannibal Lecter ?",
+  "choices": [
+   "Saw",
+   "Le Silence des agneaux",
+   "Seven",
+   "Inception"
+  ],
+  "correct": 2,
+  "hint": "Thriller ou un psychiatre est aussi un tueur en serie"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Quel film d animation raconte l histoire d un rat passionne de cuisine a Paris ?",
+  "choices": [
+   "Ratatouille",
+   "Toy Story",
+   "Cars",
+   "Wall E"
+  ],
+  "correct": 1,
+  "hint": "Film Pixar se deroulant dans les cuisines d un restaurant"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Quel acteur incarne James Bond dans le film Casino Royale sorti en 2006 ?",
+  "choices": [
+   "Sean Connery",
+   "Pierce Brosnan",
+   "Daniel Craig",
+   "Roger Moore"
+  ],
+  "correct": 3,
+  "hint": "Acteur britannique blond tres reconnu pour ce role"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Quel film d animation met en scene un lion nomme Simba ?",
+  "choices": [
+   "Le Roi Lion",
+   "Bambi",
+   "Shrek",
+   "Aladdin"
+  ],
+  "correct": 1,
+  "hint": "Classique d animation se deroulant en Afrique"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "De quel pays est originaire le realisateur d animation Hayao Miyazaki ?",
+  "choices": [
+   "Chine",
+   "Japon",
+   "Coree du Sud",
+   "Inde"
+  ],
+  "correct": 2,
+  "hint": "Pays aussi connu pour le studio Ghibli"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Quel est le titre du premier film Star Wars sorti en 1977 ?",
+  "choices": [
+   "L Empire contre attaque",
+   "Un Nouvel Espoir",
+   "La Menace fantome",
+   "Le Retour du Jedi"
+  ],
+  "correct": 2,
+  "hint": "Il s agit du premier film de la saga sorti en salles"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Quel acteur incarne le general Maximus dans le film Gladiator ?",
+  "choices": [
+   "Russell Crowe",
+   "Brad Pitt",
+   "Tom Hanks",
+   "Matt Damon"
+  ],
+  "correct": 1,
+  "hint": "Acteur neozelandais oscarise pour ce role"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Dans quel film de science fiction decouvre t on un monde virtuel appele la Matrice ?",
+  "choices": [
+   "Avatar",
+   "The Matrix",
+   "Inception",
+   "Interstellar"
+  ],
+  "correct": 2,
+  "hint": "Film avec Neo comme personnage principal"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Quel realisateur a signe le film Inception sorti en 2010 ?",
+  "choices": [
+   "Steven Spielberg",
+   "Christopher Nolan",
+   "James Cameron",
+   "Ridley Scott"
+  ],
+  "correct": 2,
+  "hint": "Il est aussi le realisateur de la trilogie The Dark Knight"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Quel film a remporte l Oscar du meilleur film parmi ceux suivants pour l annee 1994 ?",
+  "choices": [
+   "Forrest Gump",
+   "Pulp Fiction",
+   "The Shawshank Redemption",
+   "Braveheart"
+  ],
+  "correct": 1,
+  "hint": "Il l a emporte face a Pulp Fiction et The Shawshank Redemption"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Quel film met en scene un parc rempli de dinosaures crees a partir d ADN ?",
+  "choices": [
+   "King Kong",
+   "Jurassic Park",
+   "Godzilla",
+   "Le Monde Perdu"
+  ],
+  "correct": 2,
+  "hint": "Film realise par Steven Spielberg"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Quel acteur interprete le personnage de Neo dans le film The Matrix ?",
+  "choices": [
+   "Tom Cruise",
+   "Brad Pitt",
+   "Keanu Reeves",
+   "Leonardo DiCaprio"
+  ],
+  "correct": 3,
+  "hint": "Acteur connu aussi pour John Wick"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Quel film d animation raconte l histoire d un poisson clown nomme Nemo ?",
+  "choices": [
+   "Le Monde de Nemo",
+   "Les Indestructibles",
+   "Cars",
+   "Monstres et Cie"
+  ],
+  "correct": 1,
+  "hint": "Film Pixar situe en grande partie dans l ocean"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Quel realisateur est a l origine de la trilogie Le Seigneur des Anneaux ?",
+  "choices": [
+   "Steven Spielberg",
+   "James Cameron",
+   "Christopher Nolan",
+   "Peter Jackson"
+  ],
+  "correct": 4,
+  "hint": "Realisateur ne en Nouvelle Zelande"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Dans quel film trouve t on le personnage du Joker interprete par Heath Ledger ?",
+  "choices": [
+   "Batman Begins",
+   "The Dark Knight",
+   "Suicide Squad",
+   "Joker"
+  ],
+  "correct": 2,
+  "hint": "Film Batman realise par Christopher Nolan"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Quel film d animation met en avant un robot charge de nettoyer la Terre ?",
+  "choices": [
+   "Ratatouille",
+   "Wall E",
+   "Toy Story",
+   "Le Voyage de Chihiro"
+  ],
+  "correct": 2,
+  "hint": "Petite machine seule sur une planete polluee"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Quel film de science fiction met en scene des humains en mission sur la planete Pandora ?",
+  "choices": [
+   "Avatar",
+   "Interstellar",
+   "Star Wars",
+   "Blade Runner"
+  ],
+  "correct": 1,
+  "hint": "Film celebre pour ses effets speciaux en 3D"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Quel film raconte l histoire d un adolescent qui participe a des jeux mortels televises dans un monde dystopique ?",
+  "choices": [
+   "Divergente",
+   "Hunger Games",
+   "Le Labyrinthe",
+   "Equilibrium"
+  ],
+  "correct": 2,
+  "hint": "Heroine nommee Katniss Everdeen"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Quel film policier suit la traque d un tueur en serie utilisant les sept peches capitaux ?",
+  "choices": [
+   "Seven",
+   "Shutter Island",
+   "Le Silence des Agneaux",
+   "Prisoners"
+  ],
+  "correct": 1,
+  "hint": "Film avec Brad Pitt et Morgan Freeman"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Dans quel film un homme revit sans cesse la meme journee de bataille contre des aliens ?",
+  "choices": [
+   "Oblivion",
+   "Minority Report",
+   "La Guerre des Mondes",
+   "Edge of Tomorrow"
+  ],
+  "correct": 4,
+  "hint": "Film avec Tom Cruise et Emily Blunt"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Quel film d animation met en scene une famille de super heros ?",
+  "choices": [
+   "Les Indestructibles",
+   "La Reine des Neiges",
+   "Les Aristochats",
+   "Les Nouveaux Heros"
+  ],
+  "correct": 1,
+  "hint": "Film ou le pere est tres fort et porte un costume rouge"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Quel film raconte l histoire d un jeune lionceaux heritier du royaume apres la mort de son pere ?",
+  "choices": [
+   "Le Roi Lion",
+   "Bambi",
+   "Frere des Ours",
+   "Spirit"
+  ],
+  "correct": 1,
+  "hint": "Classique d animation situe dans la savane"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Quel realisateur francais est connu pour le film Le Cinquieme Element ?",
+  "choices": [
+   "Luc Besson",
+   "Jean Pierre Jeunet",
+   "François Truffaut",
+   "Claude Lelouch"
+  ],
+  "correct": 1,
+  "hint": "Realisateur francais ayant travaille avec Bruce Willis"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Quel film met en scene un naufrage d avion et un homme seul sur une ile deserte ?",
+  "choices": [
+   "Seul au monde",
+   "La Ligne verte",
+   "Philadelphia",
+   "Capitaine Phillips"
+  ],
+  "correct": 1,
+  "hint": "Titre original avec Tom Hanks"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Quel film raconte l histoire d un homme dote d une memoire photographique qui participe a un jeu televis?",
+  "choices": [
+   "Slumdog Millionaire",
+   "Trainspotting",
+   "Million Dollar Baby",
+   "La Cité de Dieu"
+  ],
+  "correct": 1,
+  "hint": "Film se deroulant en grande partie en Inde"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Quel film d animation suit les aventures d une voiture de course rouge nommee Flash McQueen ?",
+  "choices": [
+   "Cars",
+   "Planes",
+   "Turbo",
+   "Speed Racer"
+  ],
+  "correct": 1,
+  "hint": "Film Pixar sur le monde de la course automobile"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Dans quel film un professeur d archeologie porte un chapeau et utilise souvent un fouet ?",
+  "choices": [
+   "Jurassic Park",
+   "Indiana Jones",
+   "La Momie",
+   "Allan Quatermain"
+  ],
+  "correct": 2,
+  "hint": "Personnage creer par George Lucas et Spielberg"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Quel film de Christopher Nolan raconte un braquage a l interieur des reves ?",
+  "choices": [
+   "Inception",
+   "Tenet",
+   "Interstellar",
+   "Le Prestige"
+  ],
+  "correct": 1,
+  "hint": "Film ou l on parle de totem pour verifier la realite"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Quel film de guerre suit un groupe de soldats charges de retrouver un parachutiste en France ?",
+  "choices": [
+   "Il faut sauver le soldat Ryan",
+   "Dunkerque",
+   "1917",
+   "Platoon"
+  ],
+  "correct": 1,
+  "hint": "Film realise par Steven Spielberg se passant pendant la Seconde Guerre mondiale"
+ },
+ {
+  "theme": 3,
+  "type": "normal",
+  "text": "Quel film met en scene un pirate fantasque surnomme Sparrow ?",
+  "choices": [
+   "Hook",
+   "Treasure Island",
+   "Peter Pan",
+   "Pirates des Caraibes"
+  ],
+  "correct": 4,
+  "hint": "Personnage interprete par Johnny Depp"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Quel sport se joue avec un ballon ovale ?",
+  "choices": [
+   "Rugby",
+   "Football",
+   "Handball",
+   "Basket"
+  ],
+  "correct": 1,
+  "hint": "Sport de contact tres populaire en France et au Royaume Uni"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Combien de joueurs compte une equipe de football sur le terrain ?",
+  "choices": [
+   "9",
+   "12",
+   "11",
+   "10"
+  ],
+  "correct": 3,
+  "hint": "Nombre de titulaires sans compter les remplaçants"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Quel joueur de basket est surnomme King James ?",
+  "choices": [
+   "LeBron James",
+   "Michael Jordan",
+   "Stephen Curry",
+   "Kobe Bryant"
+  ],
+  "correct": 1,
+  "hint": "Star de la NBA ayant joue pour Cleveland et Los Angeles"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Dans quel sport participe t on a un marathon ?",
+  "choices": [
+   "Natation",
+   "Course a pied",
+   "Boxe",
+   "Ski"
+  ],
+  "correct": 2,
+  "hint": "Epreuve d endurance sur plus de quarante kilometres"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Quel pays a remporte la Coupe du Monde de football en 2018 ?",
+  "choices": [
+   "France",
+   "Italie",
+   "Bresil",
+   "Allemagne"
+  ],
+  "correct": 1,
+  "hint": "Equipe entrainée par Didier Deschamps"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Combien de joueurs y a t il dans une equipe de handball sur le terrain ?",
+  "choices": [
+   "5",
+   "7",
+   "6",
+   "9"
+  ],
+  "correct": 2,
+  "hint": "Nombre comprenant le gardien de but"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Quel pays est considere comme le berceau du football moderne ?",
+  "choices": [
+   "Angleterre",
+   "France",
+   "Espagne",
+   "Italie"
+  ],
+  "correct": 1,
+  "hint": "Pays ou est nee la Premiere League"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Quel sport se joue sur une patinoire avec une crosse et un palet ?",
+  "choices": [
+   "Patinage artistique",
+   "Curling",
+   "Hockey sur glace",
+   "Baseball"
+  ],
+  "correct": 3,
+  "hint": "Sport tres populaire au Canada"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Quelle course cycliste est consideree comme la plus prestigieuse au monde ?",
+  "choices": [
+   "Giro d'Italia",
+   "Tour de France",
+   "Vuelta",
+   "Paris-Roubaix"
+  ],
+  "correct": 2,
+  "hint": "Grande epreuve qui se deroule chaque ete"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Quel sport se pratique avec un volant et une raquette legere ?",
+  "choices": [
+   "Velo",
+   "Tennis",
+   "Badminton",
+   "Ping pong"
+  ],
+  "correct": 3,
+  "hint": "Sport olympique souvent pratique en salle"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Quelle distance officielle parcourt on lors d un marathon ?",
+  "choices": [
+   "10 km",
+   "42.195 km",
+   "21 km",
+   "5 km"
+  ],
+  "correct": 2,
+  "hint": "Un peu plus de quarante deux kilometres"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Dans quel sport Michael Phelps a t il remporte de nombreux titres olympiques ?",
+  "choices": [
+   "Gymnastique",
+   "Natation",
+   "Athletisme",
+   "Football"
+  ],
+  "correct": 2,
+  "hint": "Discipline pratiquee en bassin"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Quel sport est le plus pratique au monde ?",
+  "choices": [
+   "Basketball",
+   "Football",
+   "Rugby",
+   "Tennis"
+  ],
+  "correct": 2,
+  "hint": "On l appelle aussi soccer dans certains pays"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Quel joueur a marque le but du siecle en Coupe du Monde 1986 ?",
+  "choices": [
+   "Zinedine Zidane",
+   "Diego Maradona",
+   "Pele",
+   "Lionel Messi"
+  ],
+  "correct": 2,
+  "hint": "Legende argentine qui a joue a Naples"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Dans quel sport utilise t on une batte et une petite balle blanche ou jaune ?",
+  "choices": [
+   "Cricket",
+   "Golf",
+   "Rugby",
+   "Baseball"
+  ],
+  "correct": 4,
+  "hint": "Sport tres populaire aux Etats Unis et au Japon"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Quel sport utilise une planche pour glisser sur les vagues ?",
+  "choices": [
+   "Surf",
+   "Ski",
+   "Skateboard",
+   "Snowboard"
+  ],
+  "correct": 1,
+  "hint": "Pratiquee sur l ocean en general"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Dans quelle ville ont eu lieu les premiers Jeux Olympiques modernes en 1896 ?",
+  "choices": [
+   "Paris",
+   "Athenes",
+   "Londres",
+   "Rome"
+  ],
+  "correct": 2,
+  "hint": "Capitale d un pays mediterraneen"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Quel sportif detient le record du monde du 100 metres masculin ?",
+  "choices": [
+   "Christian Coleman",
+   "Justin Gatlin",
+   "Carl Lewis",
+   "Usain Bolt"
+  ],
+  "correct": 4,
+  "hint": "Sprinteur jamaicain surnomme la Foudre"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Quel tournoi de tennis se joue sur gazon a Londres ?",
+  "choices": [
+   "Roland Garros",
+   "US Open",
+   "Wimbledon",
+   "Australian Open"
+  ],
+  "correct": 3,
+  "hint": "Tournoi du Grand Chelem au Royaume Uni"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Quelle competition de tennis regroupe les meilleurs joueurs chaque annee a Londres ou Turin ?",
+  "choices": [
+   "Coupe Davis",
+   "Masters",
+   "ATP 250",
+   "Jeux Olympiques"
+  ],
+  "correct": 2,
+  "hint": "Tournoi de fin de saison avec les huit meilleurs"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Dans quel sport utilise t on un filet une balle et deux raquettes de chaque cote ?",
+  "choices": [
+   "Badminton",
+   "Tennis",
+   "Football",
+   "Handball"
+  ],
+  "correct": 2,
+  "hint": "Se joue souvent sur terre battue ou gazon"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Quel pays participe au Tournoi des Six Nations avec la France ?",
+  "choices": [
+   "Angleterre",
+   "Argentine",
+   "Bresil",
+   "Portugal"
+  ],
+  "correct": 1,
+  "hint": "Ce pays affronte aussi l Ecosse et le Pays de Galles"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Dans quel sport trouve t on la figure appelee ollie ?",
+  "choices": [
+   "Surf",
+   "Skateboard",
+   "Snowboard",
+   "Ski"
+  ],
+  "correct": 2,
+  "hint": "Pratique sur une planche a roulettes"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Combien de points vaut un panier derriere la ligne a trois points au basket ?",
+  "choices": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "correct": 3,
+  "hint": "Valeur maximale pour un tir dans le jeu courant"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Quel gardien espagnol est celebre pour son passage au Real Madrid ?",
+  "choices": [
+   "Iker Casillas",
+   "Manuel Neuer",
+   "Gianluigi Buffon",
+   "Thibaut Courtois"
+  ],
+  "correct": 1,
+  "hint": "Champion du monde 2010 avec l Espagne"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Quel pays a accueilli les Jeux Olympiques d ete en 2021 ?",
+  "choices": [
+   "Chine",
+   "Japon",
+   "France",
+   "Australie"
+  ],
+  "correct": 2,
+  "hint": "Les epreuves se sont deroulees a Tokyo"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Quel sport consiste a frapper une balle sur un parcours avec plusieurs trous ?",
+  "choices": [
+   "Golf",
+   "Baseball",
+   "Cricket",
+   "Rugby"
+  ],
+  "correct": 1,
+  "hint": "On y utilise des clubs"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Quel joueur suisse a remporte 20 tournois du Grand Chelem ?",
+  "choices": [
+   "Novak Djokovic",
+   "Roger Federer",
+   "Rafael Nadal",
+   "Andy Murray"
+  ],
+  "correct": 2,
+  "hint": "Joueur celebre pour son elegance sur le court"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Dans quel sport utilise t on une cage un gant et un masque de protection ?",
+  "choices": [
+   "Escrime",
+   "Boxe",
+   "Lutte",
+   "Karate"
+  ],
+  "correct": 1,
+  "hint": "Sport de combat avec fleuret sabre ou epee"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Quel sport mecanique se pratique sur une piste ovale avec des motos sans freins ?",
+  "choices": [
+   "Moto GP",
+   "Rallye",
+   "Formule 1",
+   "Speedway"
+  ],
+  "correct": 4,
+  "hint": "Courses courtes sur terre battue"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Quel joueur argentin est souvent compare a Maradona ?",
+  "choices": [
+   "Luis Suarez",
+   "Lionel Messi",
+   "Neymar",
+   "Angel Di Maria"
+  ],
+  "correct": 2,
+  "hint": "A longtemps joue au FC Barcelone"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Quelle discipline comprend les agrets comme les anneaux la poutre et le sol ?",
+  "choices": [
+   "Gymnastique artistique",
+   "Trampoline",
+   "Escalade",
+   "Decathlon"
+  ],
+  "correct": 1,
+  "hint": "Discipline presente aux Jeux Olympiques"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Quel sport de combat se pratique avec un kimono et consiste a projeter l adversaire ?",
+  "choices": [
+   "Judo",
+   "Boxe",
+   "Taekwondo",
+   "Lutte"
+  ],
+  "correct": 1,
+  "hint": "Art martial japonais cree par Jigoro Kano"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Dans quelle ligue jouent les Lakers et les Bulls ?",
+  "choices": [
+   "Euroleague",
+   "Ligue 1",
+   "NBA",
+   "Serie A"
+  ],
+  "correct": 3,
+  "hint": "Grande ligue nord americaine de basket"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Quel sport mecanique se pratique sur deux roues en tout terrain avec des sauts ?",
+  "choices": [
+   "Moto GP",
+   "Motocross",
+   "Endurance",
+   "Rallye raid"
+  ],
+  "correct": 2,
+  "hint": "Courses sur circuit terre"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Combien de joueurs composent une equipe de volley sur le terrain ?",
+  "choices": [
+   "5",
+   "6",
+   "7",
+   "8"
+  ],
+  "correct": 2,
+  "hint": "Trois devant et trois derriere"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Dans quel sport pratique t on le lancer de javelot ?",
+  "choices": [
+   "Natation",
+   "Athletisme",
+   "Triathlon",
+   "Decathlon"
+  ],
+  "correct": 2,
+  "hint": "Discipline de stade avec courses et lancers"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Quel pays a remporte le plus de Coupes du Monde de football masculin ?",
+  "choices": [
+   "Bresil",
+   "Allemagne",
+   "Italie",
+   "Argentine"
+  ],
+  "correct": 1,
+  "hint": "Equipe portant souvent un maillot jaune"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Quel sport se pratique sur glace avec des notes donnees par des juges ?",
+  "choices": [
+   "Patinage artistique",
+   "Hockey sur glace",
+   "Short track",
+   "Speed skating"
+  ],
+  "correct": 1,
+  "hint": "Discipline olympique en solo ou en couple"
+ },
+ {
+  "theme": 4,
+  "type": "normal",
+  "text": "Dans quel sport trouve t on un poste appele meneur de jeu ?",
+  "choices": [
+   "Rugby",
+   "Basketball",
+   "Football",
+   "Handball"
+  ],
+  "correct": 2,
+  "hint": "Ce joueur organise souvent l attaque"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quelle est la capitale de l'Australie ?",
+  "choices": [
+   "Canberra",
+   "Perth",
+   "Sydney",
+   "Melbourne"
+  ],
+  "correct": 1,
+  "hint": "Ce n est ni Sydney ni Melbourne"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quel est le plus grand desert du monde ?",
+  "choices": [
+   "Kalahari",
+   "Sahara",
+   "Gobi",
+   "Desert d Arabie"
+  ],
+  "correct": 2,
+  "hint": "Il se trouve en grande partie en Afrique du Nord"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Sur quel continent se trouve le Bresil ?",
+  "choices": [
+   "Afrique",
+   "Amerique du Nord",
+   "Europe",
+   "Amerique du Sud"
+  ],
+  "correct": 4,
+  "hint": "Pays du football et du carnaval de Rio"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quel est le plus long fleuve du monde ?",
+  "choices": [
+   "Nil",
+   "Mississippi",
+   "Amazon",
+   "Yangtse"
+  ],
+  "correct": 1,
+  "hint": "Fleuve traversant l Egypte"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quel ocean borde la cote est des Etats Unis ?",
+  "choices": [
+   "Ocean Pacifique",
+   "Mer Mediterranee",
+   "Ocean Atlantique",
+   "Ocean Indien"
+  ],
+  "correct": 3,
+  "hint": "Ocean qui separe l Europe et l Amerique"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quelle est la capitale de l Italie ?",
+  "choices": [
+   "Rome",
+   "Florence",
+   "Milan",
+   "Naples"
+  ],
+  "correct": 1,
+  "hint": "Ville ou se trouve le Colisee"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quel pays a la plus grande population au monde ?",
+  "choices": [
+   "Etats Unis",
+   "Russie",
+   "Chine",
+   "Inde"
+  ],
+  "correct": 3,
+  "hint": "Pays tres peuple d Asie de l Est"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Combien y a t il de pays dans l Union europeenne ?",
+  "choices": [
+   "30",
+   "27",
+   "25",
+   "35"
+  ],
+  "correct": 2,
+  "hint": "Un peu plus de vingt pays membres"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quel est le plus haut sommet du monde ?",
+  "choices": [
+   "K2",
+   "Everest",
+   "Mont Blanc",
+   "Kangchenjunga"
+  ],
+  "correct": 2,
+  "hint": "Sommet de plus de 8 000 metres dans l Himalaya"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quel pays est surnomme le Pays du Soleil Levant ?",
+  "choices": [
+   "Thailande",
+   "Japon",
+   "Chine",
+   "Coree du Sud"
+  ],
+  "correct": 2,
+  "hint": "Archipel situe en Asie de l Est"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quelle ville est connue sous le nom de Ville Eternelle ?",
+  "choices": [
+   "Paris",
+   "Venise",
+   "Rome",
+   "Athenes"
+  ],
+  "correct": 3,
+  "hint": "Capitale italienne pleine de monuments antiques"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quel est le nom de la mer entre l'Europe et l Afrique ?",
+  "choices": [
+   "Mer Rouge",
+   "Mer Noire",
+   "Mer Egee",
+   "Mer Mediterranee"
+  ],
+  "correct": 4,
+  "hint": "Mer bordee par la France l Espagne et l Italie"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quel pays est le plus grand par superficie en Afrique ?",
+  "choices": [
+   "Algerie",
+   "Egypte",
+   "Nigeria",
+   "Maroc"
+  ],
+  "correct": 1,
+  "hint": "Pays au nord du continent voisin de la Tunisie"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quelle riviere traverse Paris ?",
+  "choices": [
+   "Seine",
+   "Garonne",
+   "Rhone",
+   "Loire"
+  ],
+  "correct": 1,
+  "hint": "Fleuve qui passe sous de nombreux ponts parisiens"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quelle est la capitale du Canada ?",
+  "choices": [
+   "Montreal",
+   "Ottawa",
+   "Toronto",
+   "Vancouver"
+  ],
+  "correct": 2,
+  "hint": "Ce n est ni Toronto ni Montreal"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quel est l etat le plus grand des Etats Unis ?",
+  "choices": [
+   "Texas",
+   "Alaska",
+   "Nevada",
+   "Californie"
+  ],
+  "correct": 2,
+  "hint": "Etat situe a l extreme nord ouest du pays"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Sur quel continent se trouve l Egypte ?",
+  "choices": [
+   "Asie",
+   "Afrique",
+   "Europe",
+   "Amerique"
+  ],
+  "correct": 2,
+  "hint": "Pays qui possede une partie du desert du Sahara"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quel pays est celebre pour ses tulipes et ses moulins a vent ?",
+  "choices": [
+   "Pays Bas",
+   "Allemagne",
+   "Belgique",
+   "Danemark"
+  ],
+  "correct": 1,
+  "hint": "Pays dont la capitale est Amsterdam"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quel est le plus long fleuve du monde selon la plupart des mesures actuelles ?",
+  "choices": [
+   "Amazone",
+   "Nil",
+   "Yangzi Jiang",
+   "Mississippi"
+  ],
+  "correct": 1,
+  "hint": "Fleuve geant d Amerique du Sud"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quelle est la capitale de l etat de Californie aux Etats Unis ?",
+  "choices": [
+   "Los Angeles",
+   "San Francisco",
+   "Sacramento",
+   "San Diego"
+  ],
+  "correct": 3,
+  "hint": "Ville moins connue que Los Angeles ou San Francisco"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quelle est la capitale de l Allemagne ?",
+  "choices": [
+   "Berlin",
+   "Munich",
+   "Hambourg",
+   "Francfort"
+  ],
+  "correct": 1,
+  "hint": "Ville autrefois partagee en deux pendant la guerre froide"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Sur quel continent se trouve le Japon ?",
+  "choices": [
+   "Afrique",
+   "Asie",
+   "Europe",
+   "Oceanie"
+  ],
+  "correct": 2,
+  "hint": "Continent qui comprend aussi la Chine et la Coree"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quel pays a pour capitale Madrid ?",
+  "choices": [
+   "Portugal",
+   "France",
+   "Espagne",
+   "Italie"
+  ],
+  "correct": 3,
+  "hint": "Pays situe au sud ouest de l Europe"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quel est le plus grand ocean du monde ?",
+  "choices": [
+   "Ocean Atlantique",
+   "Ocean Indien",
+   "Ocean Arctique",
+   "Ocean Pacifique"
+  ],
+  "correct": 4,
+  "hint": "Il separe l Asie de l Amerique"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quelle est la capitale de l'Inde ?",
+  "choices": [
+   "New Delhi",
+   "Mumbai",
+   "Calcutta",
+   "Bangalore"
+  ],
+  "correct": 1,
+  "hint": "Ville situee dans le nord du pays"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quel pays a pour capitale Moscou ?",
+  "choices": [
+   "Russie",
+   "Ukraine",
+   "Bielorussie",
+   "Kazakhstan"
+  ],
+  "correct": 1,
+  "hint": "Plus grand pays du monde par superficie"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Sur quel continent se trouve l'Argentine ?",
+  "choices": [
+   "Afrique",
+   "Amerique du Sud",
+   "Amerique du Nord",
+   "Europe"
+  ],
+  "correct": 2,
+  "hint": "Pays celebre pour le tango et le football"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quel pays europeen a pour capitale Lisbonne ?",
+  "choices": [
+   "Italie",
+   "Espagne",
+   "France",
+   "Portugal"
+  ],
+  "correct": 4,
+  "hint": "Pays situe a l extreme ouest de l Europe continentale"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quelle est la capitale de la Chine ?",
+  "choices": [
+   "Pekin",
+   "Shanghai",
+   "Hong Kong",
+   "Canton"
+  ],
+  "correct": 1,
+  "hint": "Grande ville situee dans le nord du pays"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quel pays africain a pour capitale Le Caire ?",
+  "choices": [
+   "Maroc",
+   "Egypte",
+   "Tunisie",
+   "Algerie"
+  ],
+  "correct": 2,
+  "hint": "Pays ou l on trouve les pyramides de Gizeh"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quel est le plus grand lac d'Afrique par superficie ?",
+  "choices": [
+   "Lac Tanganika",
+   "Lac Victoria",
+   "Lac Malawi",
+   "Lac Tchad"
+  ],
+  "correct": 2,
+  "hint": "Il est partage entre plusieurs pays d Afrique de l Est"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quelle est la capitale de l'Espagne ?",
+  "choices": [
+   "Barcelone",
+   "Madrid",
+   "Seville",
+   "Valence"
+  ],
+  "correct": 2,
+  "hint": "Ville situee au centre de la peninsule iberique"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quel pays a pour capitale Berne ?",
+  "choices": [
+   "Suisse",
+   "Autriche",
+   "Suede",
+   "Danemark"
+  ],
+  "correct": 1,
+  "hint": "Pays connu pour ses montagnes et ses banques"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Sur quel continent se trouve le Canada ?",
+  "choices": [
+   "Amerique du Nord",
+   "Amerique du Sud",
+   "Europe",
+   "Asie"
+  ],
+  "correct": 1,
+  "hint": "Pays situe au dessus des Etats Unis"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quel pays a pour capitale Ankara ?",
+  "choices": [
+   "Grece",
+   "Turquie",
+   "Bulgarie",
+   "Georgie"
+  ],
+  "correct": 2,
+  "hint": "Pays a cheval entre Europe et Asie"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quelle est la capitale de la Grece ?",
+  "choices": [
+   "Athenes",
+   "Thessalonique",
+   "Patras",
+   "Heraklion"
+  ],
+  "correct": 1,
+  "hint": "Ville antique avec l Acropole"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quel pays d Asie a pour capitale Seoul ?",
+  "choices": [
+   "Coree du Nord",
+   "Coree du Sud",
+   "Japon",
+   "Chine"
+  ],
+  "correct": 2,
+  "hint": "Pays connu pour la K pop et les jeux video"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quel desert se trouve en Australie ?",
+  "choices": [
+   "Desert de Simpson",
+   "Desert du Sahara",
+   "Desert de Gobi",
+   "Desert de Namib"
+  ],
+  "correct": 1,
+  "hint": "Grand desert rouge situe dans le centre du pays"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Quel pays a pour capitale Oslo ?",
+  "choices": [
+   "Norvege",
+   "Suede",
+   "Finlande",
+   "Islande"
+  ],
+  "correct": 1,
+  "hint": "Pays scandinave avec de nombreux fjords"
+ },
+ {
+  "theme": 5,
+  "type": "normal",
+  "text": "Sur quel continent se trouve le Maroc ?",
+  "choices": [
+   "Europe",
+   "Afrique",
+   "Asie",
+   "Amerique"
+  ],
+  "correct": 2,
+  "hint": "Pays du Maghreb au nord ouest du continent"
+ },
+ {
+  "theme": 1,
+  "type": "difficile",
+  "text": "Dans le système périodique moderne, quel est l'élément chimique dont le symbole est W ?",
+  "choices": [
+   "Tungstene",
+   "Vanadium",
+   "Argon",
+   "Plutonium"
+  ],
+  "correct": 1,
+  "hint": null
+ },
+ {
+  "theme": 2,
+  "type": "difficile",
+  "text": "Quel compositeur a créé le célèbre poème symphonique Ainsi parlait Zarathoustra utilisé au début du film 2001 l'Odyssée de l'espace ?",
+  "choices": [
+   "Johann Strauss",
+   "Richard Strauss",
+   "Gustav Mahler",
+   "Igor Stravinsky"
+  ],
+  "correct": 2,
+  "hint": null
+ },
+ {
+  "theme": 3,
+  "type": "difficile",
+  "text": "Quel réalisateur japonais est à l'origine du film Les Sept Samourais sorti en 1954 ?",
+  "choices": [
+   "Hayao Miyazaki",
+   "Akira Kurosawa",
+   "Kenji Mizoguchi",
+   "Takeshi Kitano"
+  ],
+  "correct": 2,
+  "hint": null
+ },
+ {
+  "theme": 4,
+  "type": "difficile",
+  "text": "Dans quel sport trouve-t-on l'épreuve du décathlon aux Jeux Olympiques ?",
+  "choices": [
+   "Haltérophilie",
+   "Athlétisme",
+   "Triathlon",
+   "Gymnastique"
+  ],
+  "correct": 2,
+  "hint": null
+ },
+ {
+  "theme": 5,
+  "type": "difficile",
+  "text": "Quel pays enclavé d'Afrique a pour capitale Ouagadougou ?",
+  "choices": [
+   "Niger",
+   "Burkina Faso",
+   "Mali",
+   "Tchad"
+  ],
+  "correct": 2,
+  "hint": null
+ },
+ {
+  "theme": 1,
+  "type": "secours",
+  "text": "ما لون السماء في يوم مشمس؟",
+  "choices": [
+   "Bleu",
+   "Rouge",
+   "Vert",
+   "Jaune"
+  ],
+  "correct": 1,
+  "hint": null
+ },
+ {
+  "theme": 2,
+  "type": "secours",
+  "text": "Ki linstriman ki ena lakle blan ek nwar e ki zwe avek ledwa?",
+  "choices": [
+   "Guitare",
+   "Batterie",
+   "Piano",
+   "Violon"
+  ],
+  "correct": 3,
+  "hint": null
+ },
+ {
+  "theme": 3,
+  "type": "secours",
+  "text": "Wo sitzt man, wenn man mit anderen Leuten einen Film auf einer großen Leinwand anschaut?",
+  "choices": [
+   "Theatre",
+   "Stade",
+   "Cinema",
+   "Restaurant"
+  ],
+  "correct": 3,
+  "hint": null
+ },
+ {
+  "theme": 4,
+  "type": "secours",
+  "text": "¿Qué parte del cuerpo se utiliza normalmente para patear un balón de fútbol?",
+  "choices": [
+   "Main",
+   "Genou",
+   "Pied",
+   "Tete"
+  ],
+  "correct": 3,
+  "hint": null
+ },
+ {
+  "theme": 5,
+  "type": "secours",
+  "text": "私たちは一体どの惑星に住んでいるのだろうか？",
+  "choices": [
+   "Mars",
+   "Terre",
+   "Jupiter",
+   "Lune"
+  ],
+  "correct": 2,
+  "hint": null
+ }
+]
