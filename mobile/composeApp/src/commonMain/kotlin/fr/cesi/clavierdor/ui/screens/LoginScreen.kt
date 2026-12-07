@@ -3,6 +3,8 @@ package fr.cesi.clavierdor.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -71,42 +73,46 @@ fun LoginScreen(app: AppContext) {
         }
     }
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        TopBar()
-        error?.let { Banner(it, error = true) }
+    // Hauteur minimale = écran : la section Serveur reste collée en bas
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).heightIn(min = maxHeight)) {
+            TopBar()
+            error?.let { Banner(it, error = true) }
 
-        Text(
-            if (register) "Rejoins la compétition." else "Content de te revoir.",
-            style = Type.display(32),
-            modifier = Modifier.fillMaxWidth()
-                .background(if (register) Palette.Lime else Palette.Brand)
-                .padding(horizontal = 20.dp, vertical = 32.dp),
-        )
-        Hairline()
-
-        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
-            if (register) SquareField("Nom", name, { name = it })
-            SquareField("Email", email, { email = it }, keyboardType = KeyboardType.Email)
-            SquareField("Mot de passe", password, { password = it }, password = true)
-            if (register) SquareField("Confirmer le mot de passe", confirmation, { confirmation = it }, password = true)
-
-            Spacer(Modifier.height(4.dp))
-            SquareButton(
-                if (register) "Créer mon compte" else "Se connecter",
-                onClick = ::submit,
-                primary = true,
-                loading = loading,
-                modifier = Modifier.fillMaxWidth(),
+            Text(
+                if (register) "Rejoins la compétition." else "Content de te revoir.",
+                style = Type.display(32),
+                modifier = Modifier.fillMaxWidth()
+                    .background(if (register) Palette.Lime else Palette.Brand)
+                    .padding(horizontal = 20.dp, vertical = 32.dp),
             )
-            SquareButton(
-                if (register) "J'ai déjà un compte" else "Créer un compte",
-                onClick = { register = !register; error = null },
-                modifier = Modifier.fillMaxWidth(),
-            )
+            Hairline()
+
+            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
+                if (register) SquareField("Nom", name, { name = it })
+                SquareField("Email", email, { email = it }, keyboardType = KeyboardType.Email)
+                SquareField("Mot de passe", password, { password = it }, password = true)
+                if (register) SquareField("Confirmer le mot de passe", confirmation, { confirmation = it }, password = true)
+
+                Spacer(Modifier.height(4.dp))
+                SquareButton(
+                    if (register) "Créer mon compte" else "Se connecter",
+                    onClick = ::submit,
+                    primary = true,
+                    loading = loading,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                SquareButton(
+                    if (register) "J'ai déjà un compte" else "Créer un compte",
+                    onClick = { register = !register; error = null },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+
+            Spacer(Modifier.weight(1f))
+            Hairline()
+            ServerSection(server, onChange = { server = it })
         }
-
-        Hairline()
-        ServerSection(server, onChange = { server = it })
     }
 }
 
