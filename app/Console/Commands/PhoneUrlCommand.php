@@ -5,7 +5,7 @@ namespace App\Console\Commands;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\Process;
+use App\Support\TailscaleFunnel;
 
 /** Affiche les adresses à saisir dans l'app mobile sur un vrai téléphone. */
 #[Signature('app:phone-url {--port=8000} {--public : Adresse publique Tailscale Funnel}')]
@@ -50,58 +50,43 @@ class PhoneUrlCommand extends Command
     /** Adresse publique https://<machine>.<tailnet>.ts.net (Tailscale Funnel). */
     private function showPublicUrl(): int
     {
-        $status = Process::run('tailscale status --json');
-        $dns = $status->successful() ? rtrim(json_decode($status->output(), true)['Self']['DNSName'] ?? '', '.') : '';
+        $dns = TailscaleFunnel::dnsName();
 
         $this->newLine();
-        if ($dns === '') {
+        if ($dns === null) {
             $this->warn('  Tailscale introuvable ou déconnecté : lance Tailscale puis réessaie.');
             $this->newLine();
 
             return self::FAILURE;
         }
 
-        // Un ancien Funnel (lancé avec --bg) occupe déjà le port 443 vers une autre cible ?
-        $conflict = $this->existingFunnelTarget($dns);
-        if ($conflict !== null) {
-            $this->error("  Un Funnel existe déjà sur https://{$dns} → {$conflict}");
-            $this->line('  Il bloque celui du projet (502 / "listener already exists for port 443").');
+        $target = TailscaleFunnel::existingTarget();
+        $port = TailscaleFunnel::existingLocalPort();
+
+        // Funnel existant vers autre chose qu'un port local : impossible de le partager
+        if ($target !== null && $port === null) {
+            $this->error("  Un Funnel existe déjà sur https://{$dns} → {$target}");
             $this->line('  Supprime-le puis relance :  <options=bold>tailscale funnel reset</>');
-            $this->line("  (pour le remettre plus tard : tailscale funnel --bg {$conflict})");
             $this->newLine();
 
             return self::FAILURE;
         }
+
         $this->line('  <fg=black;bg=yellow> EN PUBLIC </> Site et app mobile accessibles par tout le monde :');
         $this->newLine();
         $this->line("  → <options=bold>https://{$dns}</>");
         $this->newLine();
         $this->line('  Site : ouvre cette adresse dans n\'importe quel navigateur.');
         $this->line('  App mobile : saisis-la dans « Adresse du serveur ».');
-        $this->line('  Ctrl+C arrête tout, y compris l\'accès public.');
+
+        if ($port !== null) {
+            $this->line("  Funnel existant réutilisé → Laravel sur le port <options=bold>{$port}</> (rien d'autre ne doit l'utiliser).");
+            $this->line('  Ctrl+C arrête Laravel ; le Funnel reste configuré (502 tant que Laravel est arrêté).');
+        } else {
+            $this->line('  Ctrl+C arrête tout, y compris l\'accès public.');
+        }
         $this->newLine();
 
         return self::SUCCESS;
-    }
-
-    /** Cible d'un Funnel déjà configuré sur le port 443, autre que ce projet. */
-    private function existingFunnelTarget(string $dns): ?string
-    {
-        $status = Process::run('tailscale funnel status --json');
-        $config = $status->successful() ? json_decode($status->output(), true) : null;
-
-        foreach ($config['Web'] ?? [] as $host => $web) {
-            if (! str_ends_with($host, ':443')) {
-                continue;
-            }
-            foreach ($web['Handlers'] ?? [] as $handler) {
-                $target = $handler['Proxy'] ?? $handler['Path'] ?? $handler['Text'] ?? 'autre service';
-                if (! in_array($target, ['http://127.0.0.1:8000', '127.0.0.1:8000', 'localhost:8000', 'http://localhost:8000'], true)) {
-                    return $target;
-                }
-            }
-        }
-
-        return null;
     }
 }
