@@ -38,7 +38,10 @@ class AppServiceProvider extends ServiceProvider
         }
 
         if (env('DEV_FUNNEL')) {
-            DevCommands::register('tailscale funnel 8000', 'funnel');
+            // Port imposé : si 8000 est déjà pris, le serveur échoue au lieu de
+            // passer en silence sur 8001 (Funnel répondrait alors 502).
+            DevCommands::artisan('serve --host=127.0.0.1 --port=8000', 'server');
+            DevCommands::register('tailscale funnel http://127.0.0.1:8000', 'funnel');
             DevCommands::except('vite');
         }
     }
