@@ -15,8 +15,10 @@ Elle consomme l'API Laravel du dossier parent (doc : `../docs/API.md`).
 | PC (fenêtre format téléphone) | `./gradlew :composeApp:run` | `http://localhost:8000` |
 | iOS | sur Mac uniquement (Xcode) | `http://localhost:8000` |
 
-**Vrai téléphone** : lancer Laravel avec `php artisan serve --host=0.0.0.0`, puis saisir l'IP du PC
-(ou son IP Tailscale) dans « Adresse du serveur » sur l'écran de connexion.
+**Vrai téléphone**, au choix :
+- `composer run dev:public` (dossier parent) : site + API publics via Tailscale Funnel, saisir l'adresse `https://….ts.net` affichée ;
+- `composer run dev:phone` : réseau local, saisir l'IP affichée ;
+- USB : `adb reverse tcp:8000 tcp:8000` puis `http://localhost:8000`.
 
 Compte de test : `test@example.com` / `password`
 

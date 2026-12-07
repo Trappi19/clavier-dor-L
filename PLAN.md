@@ -53,9 +53,17 @@ La logique du jeu est écrite **une seule fois** dans `app/Services/` et appelé
 11. [x] App mobile (connexion, nouvelle partie, jeu, rôles, fin de thème, résultats, parties, podium, menu debug)
 12. [ ] Tests, jeu de données, retour d'expérience, soutenance (J8)
 
+## Lancer le projet
+
+| Commande | Usage |
+|---|---|
+| `composer run dev` | Développement sur le PC (Vite, rechargement auto) |
+| `composer run dev:phone` | + téléphone sur le même réseau (affiche l'IP à saisir) |
+| `composer run dev:public` | **Soutenance** : site + API publics en https via Tailscale Funnel, debug coupé (`APP_DEBUG=false`, menu debug masqué) |
+
 ## Outils de test
 
-- **Menu debug** (bouton en bas à droite pendant une partie) : bonne réponse, passer la question, finir le thème / la partie. Actif seulement si `APP_ENV=local` (ou `GAME_DEBUG_MENU=true`), routes en 404 sinon.
+- **Menu debug** (bouton en bas à droite pendant une partie) : bonne réponse, passer la question, finir le thème / la partie. Actif seulement si `APP_ENV=local` hors mode public (ou `GAME_DEBUG_MENU=true`), routes en 404 sinon.
 
 ## Plus tard (reporté)
 

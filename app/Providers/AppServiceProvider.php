@@ -20,12 +20,25 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // "composer run dev:phone" : le serveur écoute sur le réseau local
-        // pour que le téléphone (app mobile ET navigateur) puisse joindre le site.
-        // Les assets sont compilés (npm run build) au lieu du serveur Vite,
-        // qui ne serait joignable qu'en localhost depuis le PC.
+        $this->configureDevCommands();
+    }
+
+    /**
+     * Adapte "composer run dev" selon le mode :
+     *  - dev:phone  → serveur sur le réseau local (DEV_SERVE_HOST)
+     *  - dev:public → site public via Tailscale Funnel (DEV_FUNNEL)
+     * Dans les deux cas les assets sont compilés (npm run build) au lieu du serveur
+     * Vite, qui ne serait joignable qu'en localhost depuis le PC.
+     */
+    private function configureDevCommands(): void
+    {
         if ($host = env('DEV_SERVE_HOST')) {
             DevCommands::artisan("serve --host={$host}", 'server');
+            DevCommands::except('vite');
+        }
+
+        if (env('DEV_FUNNEL')) {
+            DevCommands::register('tailscale funnel 8000', 'funnel');
             DevCommands::except('vite');
         }
     }

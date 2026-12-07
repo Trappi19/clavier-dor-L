@@ -54,6 +54,16 @@
             "@putenv DEV_SERVE_HOST=0.0.0.0",
             "@php artisan dev"
         ],
+        "dev:public": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php -r \"@unlink('public/hot');\"",
+            "npm run build",
+            "@php artisan app:phone-url --public",
+            "@putenv PUBLIC_MODE=true",
+            "@putenv APP_DEBUG=false",
+            "@putenv DEV_FUNNEL=true",
+            "@php artisan dev"
+        ],
         "test": [
             "@php artisan config:clear --ansi @no_additional_args",
             "@php artisan test"
