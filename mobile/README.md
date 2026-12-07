@@ -7,18 +7,20 @@ Elle consomme l'API Laravel du dossier parent (doc : `../docs/API.md`).
 
 1. Démarrer Laravel (dossier parent) : `php artisan serve` (ou `composer run dev`)
 2. Ouvrir **ce dossier `mobile/`** dans Android Studio (File → Open)
-3. Lancer une des configurations :
+3. Lancer `composeApp` (▶) sur un émulateur / téléphone, ou la version PC : `./gradlew :composeApp:run`
 
-| Cible | Commande | Adresse du serveur par défaut |
+**Serveur** : par défaut l'app pointe vers l'adresse publique Tailscale Funnel
+(`ServerConfig.PUBLIC_URL`), joignable de partout tant que le PC lance `composer run dev:public`.
+Sur l'écran de connexion, « Serveur → Changer » propose aussi :
+
+| Raccourci | Adresse | Côté PC |
 |---|---|---|
-| Android (émulateur) | Run ▶ `composeApp` | `http://10.0.2.2:8000` |
-| PC (fenêtre format téléphone) | `./gradlew :composeApp:run` | `http://localhost:8000` |
-| iOS | sur Mac uniquement (Xcode) | `http://localhost:8000` |
+| Public (partout) | `https://gmymmufle.tail156261.ts.net` | `composer run dev:public` |
+| Émulateur | `http://10.0.2.2:8000` | `composer run dev` |
+| USB / PC | `http://localhost:8000` | `composer run dev` (+ `adb reverse tcp:8000 tcp:8000` en USB) |
 
-**Vrai téléphone**, au choix :
-- `composer run dev:public` (dossier parent) : site + API publics via Tailscale Funnel, saisir l'adresse `https://….ts.net` affichée ;
-- `composer run dev:phone` : réseau local, saisir l'IP affichée ;
-- USB : `adb reverse tcp:8000 tcp:8000` puis `http://localhost:8000`.
+L'adresse publique est fixe (nom de la machine + nom de la tailnet). Si la machine est renommée
+dans Tailscale, changer `ServerConfig.PUBLIC_URL`.
 
 Compte de test : `test@example.com` / `password`
 
