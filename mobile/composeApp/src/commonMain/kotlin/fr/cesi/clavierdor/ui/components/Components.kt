@@ -1,5 +1,8 @@
 package fr.cesi.clavierdor.ui.components
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -32,6 +35,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -99,22 +103,27 @@ fun SquareButton(
         else -> Palette.White to Palette.Black
     }
 
+    val scale by animateFloatAsState(if (pressed && enabled) 0.97f else 1f, tween(Motion.SHORT, easing = Motion.Easing))
+    val animatedBg by animateColorAsState(bg, tween(Motion.SHORT))
+    val animatedFg by animateColorAsState(fg, tween(Motion.SHORT))
+
     Row(
         modifier
+            .graphicsLayer { scaleX = scale; scaleY = scale }
             .heightIn(min = 56.dp)
             .border(1.dp, if (enabled) Palette.Black else Palette.Black.copy(alpha = 0.35f))
-            .background(bg)
+            .background(animatedBg)
             .clickable(enabled = enabled && !loading, interactionSource = interaction, indication = null, onClick = onClick)
             .padding(horizontal = 20.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Text(text, style = Type.body(16, androidx.compose.ui.text.font.FontWeight.Medium, fg))
+        Text(text, style = Type.body(16, androidx.compose.ui.text.font.FontWeight.Medium, animatedFg))
         Spacer(Modifier.width(16.dp))
         when {
-            loading -> CircularProgressIndicator(Modifier.size(18.dp), color = fg, strokeWidth = 2.dp)
-            trailing != null -> Text(trailing, style = Type.display(14).copy(color = fg))
-            else -> Arrow(color = fg)
+            loading -> CircularProgressIndicator(Modifier.size(18.dp), color = animatedFg, strokeWidth = 2.dp)
+            trailing != null -> Text(trailing, style = Type.display(14).copy(color = animatedFg))
+            else -> Arrow(color = animatedFg)
         }
     }
 }
@@ -202,6 +211,7 @@ fun BarCell(text: String, onClick: () -> Unit, background: Color = Palette.White
 /** Bandeau de message (succès / erreur) façon site. */
 @Composable
 fun Banner(text: String, error: Boolean = false) {
+    Appear(offset = 8.dp) {
     Column {
         Text(
             text,
@@ -209,6 +219,7 @@ fun Banner(text: String, error: Boolean = false) {
             modifier = Modifier.fillMaxWidth().background(if (error) Palette.Coral else Palette.Lime).padding(horizontal = 16.dp, vertical = 12.dp),
         )
         Hairline()
+    }
     }
 }
 

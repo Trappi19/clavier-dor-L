@@ -1,8 +1,22 @@
 package fr.cesi.clavierdor.ui.screens
 
+import fr.cesi.clavierdor.ui.components.Motion
+import fr.cesi.clavierdor.ui.components.Appear
+import androidx.compose.animation.togetherWith
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Column
@@ -79,20 +93,28 @@ fun LoginScreen(app: AppContext) {
             TopBar()
             error?.let { Banner(it, error = true) }
 
-            Text(
-                if (register) "Rejoins la compétition." else "Content de te revoir.",
-                style = Type.display(32),
-                modifier = Modifier.fillMaxWidth()
-                    .background(if (register) Palette.Lime else Palette.Brand)
-                    .padding(horizontal = 20.dp, vertical = 32.dp),
-            )
+            val heroColor by animateColorAsState(if (register) Palette.Lime else Palette.Brand, tween(Motion.MEDIUM))
+            Box(Modifier.fillMaxWidth().background(heroColor).padding(horizontal = 20.dp, vertical = 32.dp)) {
+                AnimatedContent(
+                    targetState = register,
+                    transitionSpec = {
+                        (fadeIn(tween(Motion.MEDIUM)) + slideInVertically(tween(Motion.MEDIUM, easing = Motion.Easing)) { it / 3 }) togetherWith
+                            fadeOut(tween(Motion.SHORT))
+                    },
+                    label = "hero",
+                ) { isRegister ->
+                    Appear {
+                        Text(if (isRegister) "Rejoins la compétition." else "Content de te revoir.", style = Type.display(32))
+                    }
+                }
+            }
             Hairline()
 
-            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
-                if (register) SquareField("Nom", name, { name = it })
+            Column(Modifier.padding(20.dp).animateContentSize(tween(Motion.MEDIUM, easing = Motion.Easing)), verticalArrangement = Arrangement.spacedBy(18.dp)) {
+                if (register) Appear { SquareField("Nom", name, { name = it }) }
                 SquareField("Email", email, { email = it }, keyboardType = KeyboardType.Email)
                 SquareField("Mot de passe", password, { password = it }, password = true)
-                if (register) SquareField("Confirmer le mot de passe", confirmation, { confirmation = it }, password = true)
+                if (register) Appear { SquareField("Confirmer le mot de passe", confirmation, { confirmation = it }, password = true) }
 
                 Spacer(Modifier.height(4.dp))
                 SquareButton(
@@ -135,7 +157,12 @@ private fun ServerSection(server: String, onChange: (String) -> Unit) {
             Text(if (open) "Fermer" else "Changer", style = Type.body(14, color = Palette.Muted))
         }
 
-        if (open) {
+        AnimatedVisibility(
+            visible = open,
+            enter = expandVertically(tween(Motion.MEDIUM, easing = Motion.Easing)) + fadeIn(tween(Motion.MEDIUM)),
+            exit = shrinkVertically(tween(Motion.SHORT)) + fadeOut(tween(Motion.SHORT)),
+        ) {
+        Column {
             Hairline()
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 ServerConfig.presets.forEach { (label, url) ->
@@ -155,6 +182,7 @@ private fun ServerSection(server: String, onChange: (String) -> Unit) {
                     style = Type.body(12, color = Palette.Muted),
                 )
             }
+        }
         }
     }
 }

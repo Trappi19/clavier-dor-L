@@ -1,5 +1,21 @@
 package fr.cesi.clavierdor.ui.screens
 
+import kotlin.math.roundToInt
+import fr.cesi.clavierdor.ui.components.Motion
+import fr.cesi.clavierdor.ui.components.Appear
+import androidx.compose.animation.togetherWith
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.animateIntAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -112,7 +128,10 @@ fun PlayScreen(app: AppContext, gameId: Int) {
             return@Column
         }
 
-        val themeColor = current.currentTheme?.let { hexColor(it.color) } ?: Palette.Brand
+        val themeColor by animateColorAsState(
+            current.currentTheme?.let { hexColor(it.color) } ?: Palette.Brand,
+            tween(Motion.LONG),
+        )
 
         GameBar(
             game = current,
@@ -129,27 +148,42 @@ fun PlayScreen(app: AppContext, gameId: Int) {
         error?.let { Banner(it, error = true) }
         message?.let { Banner(it) }
 
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
-            val fb = feedback
+        // Instantané de l'étape affichée : la transition anime l'ancienne et la nouvelle
+        // avec leurs propres données. La correction garde la même clé que sa question
+        // (pas de transition, seules les couleurs changent).
+        val stage = PlayStage(current, feedback, themeCorrect)
+        AnimatedContent(
+            targetState = stage,
+            contentKey = { it.key },
+            transitionSpec = {
+                (slideInHorizontally(tween(Motion.MEDIUM, easing = Motion.Easing)) { it / 4 } + fadeIn(tween(Motion.MEDIUM))) togetherWith
+                    (slideOutHorizontally(tween(Motion.MEDIUM, easing = Motion.Easing)) { -it / 8 } + fadeOut(tween(Motion.SHORT)))
+            },
+            modifier = Modifier.weight(1f),
+            label = "question",
+        ) { st ->
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+            val g = st.game
+            val fb = st.feedback
             when {
-                fb != null -> QuestionView(current, fb.question, themeColor, fb, busy = true, onAnswer = {}, onAction = {})
-                current.themeCompleted -> ThemeEnd(current, themeColor, themeCorrect, busy) {
+                fb != null -> QuestionView(g, fb.question, themeColor, fb, busy = true, onAnswer = {}, onAction = {})
+                g.themeCompleted -> ThemeEnd(g, themeColor, st.themeCorrect, busy) {
                     run {
                         message = null
-                        apply(app.api.nextTheme(current.id))
+                        apply(app.api.nextTheme(g.id))
                     }
                 }
-                current.question != null -> QuestionView(
-                    game = current,
-                    question = current.question,
+                g.question != null -> QuestionView(
+                    game = g,
+                    question = g.question,
                     color = themeColor,
                     feedback = null,
                     busy = busy,
                     onAnswer = { choice ->
                         run {
                             message = null
-                            val response = app.api.answer(current.id, current.question.id, choice)
-                            feedback = Feedback(current.question, response.result)
+                            val response = app.api.answer(g.id, g.question.id, choice)
+                            feedback = Feedback(g.question, response.result)
                             delay(1400)
                             feedback = null
                             apply(response.game)
@@ -157,7 +191,7 @@ fun PlayScreen(app: AppContext, gameId: Int) {
                     },
                     onAction = {
                         run {
-                            val response = app.api.useRole(current.id)
+                            val response = app.api.useRole(g.id)
                             message = response.message
                             apply(response.game)
                         }
@@ -165,7 +199,19 @@ fun PlayScreen(app: AppContext, gameId: Int) {
                 )
             }
         }
+        }
     }
+}
+
+/** Étape affichée par l'écran de jeu (clé = question ou fin de thème). */
+private data class PlayStage(val game: Game, val feedback: Feedback?, val themeCorrect: Int?) {
+    val key: String
+        get() = if (game.themeCompleted && feedback == null) {
+            "end-${game.currentTheme?.position}"
+        } else {
+            val q = feedback?.question ?: game.question
+            "q-${game.currentTheme?.position}-${game.questionNumber}-${q?.id}-${q?.type}"
+        }
 }
 
 /** Barre du thème : position, nom, score, sauvegarder et quitter. */
@@ -179,8 +225,9 @@ private fun GameBar(game: Game, color: Color, debugMenu: Boolean, onQuit: () -> 
             Text(game.currentTheme?.name ?: "", style = Type.body(15, FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         VHairline()
+        val score by animateIntAsState(game.totalScore, tween(Motion.LONG, easing = Motion.Easing))
         Text(
-            "${game.totalScore} ${if (kotlin.math.abs(game.totalScore) > 1) "pts" else "pt"}",
+            "$score ${if (kotlin.math.abs(score) > 1) "pts" else "pt"}",
             style = Type.display(15),
             modifier = Modifier.padding(horizontal = 14.dp),
         )
@@ -224,8 +271,9 @@ private fun GameBar(game: Game, color: Color, debugMenu: Boolean, onQuit: () -> 
     Hairline()
     // Progression sur toute la partie (100 questions)
     val progress = ((game.currentTheme?.position ?: 1) - 1) * 20 + if (game.themeCompleted) 20 else game.questionNumber - 1
+    val animatedProgress by animateFloatAsState(progress / 100f, tween(Motion.LONG, easing = Motion.Easing))
     Box(Modifier.fillMaxWidth().height(6.dp).background(Palette.White)) {
-        Box(Modifier.fillMaxWidth(progress / 100f).fillMaxHeight().background(Palette.Black))
+        Box(Modifier.fillMaxWidth(animatedProgress).fillMaxHeight().background(Palette.Black))
     }
     Hairline()
 }
@@ -242,6 +290,7 @@ private fun QuestionView(
 ) {
     // Question
     Column(Modifier.fillMaxWidth().heightIn(min = 220.dp).background(color).padding(20.dp), verticalArrangement = Arrangement.SpaceBetween) {
+        AnimatedContent(feedback, transitionSpec = { fadeIn(tween(Motion.MEDIUM)) togetherWith fadeOut(tween(Motion.SHORT)) }, label = "tags") { feedback ->
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             if (feedback != null) {
                 val r = feedback.result
@@ -257,31 +306,43 @@ private fun QuestionView(
                 }
             }
         }
+        }
         Spacer(Modifier.height(28.dp))
-        Text(question.text, style = Type.display(22))
-        question.hint?.takeIf { feedback == null }?.let { hint ->
-            Spacer(Modifier.height(16.dp))
-            Text(
-                "Indice · $hint",
-                style = Type.body(14),
-                modifier = Modifier.fillMaxWidth().border(1.dp, Palette.Black).background(Palette.White).padding(12.dp),
-            )
+        Appear(index = 1, offset = 24.dp) { Text(question.text, style = Type.display(22)) }
+        AnimatedVisibility(
+            visible = question.hint != null && feedback == null,
+            enter = expandVertically(tween(Motion.MEDIUM, easing = Motion.Easing)) + fadeIn(tween(Motion.MEDIUM)),
+            exit = fadeOut(tween(Motion.SHORT)),
+        ) {
+            Column {
+                Spacer(Modifier.height(16.dp))
+                Text(
+                    "Indice · ${question.hint}",
+                    style = Type.body(14),
+                    modifier = Modifier.fillMaxWidth().border(1.dp, Palette.Black).background(Palette.White).padding(12.dp),
+                )
+            }
         }
     }
     Hairline()
 
     // Réponses
-    question.choices.forEach { choice ->
+    question.choices.forEachIndexed { i, choice ->
         val isAnswer = feedback != null && choice.index == feedback.result.correctChoice
         val isWrongPick = feedback != null && !feedback.result.correct && choice.index == feedback.result.chosenChoice
         val enabled = feedback == null && !choice.hidden && !busy
-        val bg = when {
-            isAnswer -> Palette.Lime
-            isWrongPick -> Palette.Coral
-            else -> Palette.White
-        }
+        val bg by animateColorAsState(
+            when {
+                isAnswer -> Palette.Lime
+                isWrongPick -> Palette.Coral
+                else -> Palette.White
+            },
+            tween(Motion.MEDIUM),
+        )
         val faded = choice.hidden || (feedback != null && !isAnswer && !isWrongPick)
-        val fg = if (faded) Palette.Black.copy(alpha = 0.3f) else Palette.Black
+        val fg by animateColorAsState(if (faded) Palette.Black.copy(alpha = 0.3f) else Palette.Black, tween(Motion.MEDIUM))
+        Appear(index = i + 2, offset = 12.dp) {
+        Column {
 
         Row(
             Modifier.fillMaxWidth().heightIn(min = 72.dp).background(bg)
@@ -299,6 +360,8 @@ private fun QuestionView(
             )
         }
         Hairline()
+        }
+        }
     }
 
     // Rôle
@@ -328,16 +391,20 @@ private fun QuestionView(
 private fun ThemeEnd(game: Game, color: Color, correct: Int?, busy: Boolean, onNext: () -> Unit) {
     val position = game.currentTheme?.position ?: 1
     Column(Modifier.fillMaxWidth().background(color).padding(20.dp)) {
-        Tag("Thème terminé")
+        Appear { Tag("Thème terminé") }
         Spacer(Modifier.height(24.dp))
-        Text(game.currentTheme?.name ?: "", style = Type.display(32))
+        Appear(index = 1) { Text(game.currentTheme?.name ?: "", style = Type.display(32)) }
     }
     Hairline()
     Row(Modifier.fillMaxWidth().height(130.dp)) {
         Column(Modifier.weight(1f).padding(20.dp)) {
             Label("Points du thème")
             Spacer(Modifier.height(8.dp))
-            Text("${game.themeScores.getOrElse(position - 1) { 0 }}", style = Type.display(44))
+            val points = remember { Animatable(0f) }
+            LaunchedEffect(Unit) {
+                points.animateTo(game.themeScores.getOrElse(position - 1) { 0 }.toFloat(), tween(900, delayMillis = 200, easing = Motion.Easing))
+            }
+            Text("${points.value.roundToInt()}", style = Type.display(44))
         }
         VHairline()
         Column(Modifier.weight(1f).padding(20.dp)) {

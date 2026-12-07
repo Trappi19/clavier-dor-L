@@ -1,5 +1,6 @@
 package fr.cesi.clavierdor.ui.screens
 
+import fr.cesi.clavierdor.ui.components.Appear
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -58,7 +59,7 @@ fun GamesScreen(app: AppContext) {
         TopBar { BarCell("Retour", onClick = app::back) }
         error?.let { Banner(it, error = true) }
 
-        Text("Mes parties", style = Type.display(30), modifier = Modifier.padding(horizontal = 20.dp, vertical = 28.dp))
+        Appear { Text("Mes parties", style = Type.display(30), modifier = Modifier.padding(horizontal = 20.dp, vertical = 28.dp)) }
         Hairline()
 
         val list = games ?: run { Loading(); return@Column }
@@ -70,7 +71,9 @@ fun GamesScreen(app: AppContext) {
             Text("Aucune partie en cours.", style = Type.body(15, color = Palette.Muted), modifier = Modifier.padding(20.dp))
             Hairline()
         }
-        inProgress.forEach { game ->
+        inProgress.forEachIndexed { i, game ->
+            Appear(index = i) {
+            Column {
             Column(Modifier.fillMaxWidth().padding(20.dp)) {
                 Text(game.playerName, style = Type.display(18))
                 Spacer(Modifier.height(4.dp))
@@ -100,6 +103,8 @@ fun GamesScreen(app: AppContext) {
                 }
             }
             Hairline()
+            }
+            }
         }
 
         SectionHeader("Historique", Palette.Sun)
@@ -107,7 +112,9 @@ fun GamesScreen(app: AppContext) {
             Text("Aucune partie terminée pour l'instant.", style = Type.body(15, color = Palette.Muted), modifier = Modifier.padding(20.dp))
             Hairline()
         }
-        finished.forEach { game ->
+        finished.forEachIndexed { i, game ->
+            Appear(index = inProgress.size + i) {
+            Column {
             Row(
                 Modifier.fillMaxWidth().clickable { app.go(Screen.Results(game.id)) }.padding(20.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -121,6 +128,8 @@ fun GamesScreen(app: AppContext) {
                 Arrow()
             }
             Hairline()
+            }
+            }
         }
     }
 }

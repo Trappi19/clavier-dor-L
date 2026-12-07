@@ -1,5 +1,6 @@
 package fr.cesi.clavierdor.ui.screens
 
+import fr.cesi.clavierdor.ui.components.Appear
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -55,27 +56,29 @@ fun HomeScreen(app: AppContext) {
         }
 
         Column(Modifier.padding(horizontal = 20.dp, vertical = 28.dp)) {
-            Label("Bonjour ${app.session.userName ?: ""}")
+            Appear { Label("Bonjour ${app.session.userName ?: ""}") }
             Spacer(Modifier.height(10.dp))
-            Text("Prêt à jouer ?", style = Type.display(34))
+            Appear(index = 1) { Text("Prêt à jouer ?", style = Type.display(34)) }
         }
         Hairline()
 
-        HomeCell("Jouer", "Nouvelle partie", Palette.Brand) { app.go(Screen.NewGame) }
+        Appear(index = 2) { HomeCell("Jouer", "Nouvelle partie", Palette.Brand) { app.go(Screen.NewGame) } }
         Hairline()
         val game = lastGame
         if (game != null) {
-            HomeCell(
-                "Reprendre",
-                game.playerName,
-                Palette.Lime,
-                detail = "Thème ${game.currentTheme?.position ?: 1}/5 · ${game.totalScore} pts",
-            ) { app.go(Screen.Play(game.id)) }
+            Appear(index = 3) {
+                HomeCell(
+                    "Reprendre",
+                    game.playerName,
+                    Palette.Lime,
+                    detail = "Thème ${game.currentTheme?.position ?: 1}/5 · ${game.totalScore} pts",
+                ) { app.go(Screen.Play(game.id)) }
+            }
             Hairline()
         }
-        HomeCell("Mes parties", "$inProgress en cours", Palette.White) { app.go(Screen.Games) }
+        Appear(index = 4) { HomeCell("Mes parties", "$inProgress en cours", Palette.White) { app.go(Screen.Games) } }
         Hairline()
-        HomeCell("Classement", "Podium", Palette.Sun) { app.go(Screen.Podium) }
+        Appear(index = 5) { HomeCell("Classement", "Podium", Palette.Sun) { app.go(Screen.Podium) } }
         Hairline()
     }
 }

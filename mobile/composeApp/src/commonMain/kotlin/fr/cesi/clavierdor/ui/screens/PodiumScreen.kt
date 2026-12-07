@@ -1,5 +1,6 @@
 package fr.cesi.clavierdor.ui.screens
 
+import fr.cesi.clavierdor.ui.components.Appear
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -48,11 +49,11 @@ fun PodiumScreen(app: AppContext) {
         TopBar { BarCell("Retour", onClick = app::back) }
         error?.let { Banner(it, error = true) }
 
-        Text(
+        Appear { Text(
             "Podium",
             style = Type.display(34),
             modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 28.dp),
-        )
+        ) }
         Hairline()
 
         val list = entries ?: run { Loading(); return@Column }
@@ -62,6 +63,8 @@ fun PodiumScreen(app: AppContext) {
 
         list.take(3).forEachIndexed { i, entry ->
             val color = listOf(Palette.Sun, Palette.Silver, Palette.Coral)[i]
+            Appear(index = i + 1) {
+            Column {
             Column(Modifier.fillMaxWidth().background(color).padding(20.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Tag(listOf("1er", "2e", "3e")[i])
@@ -74,9 +77,13 @@ fun PodiumScreen(app: AppContext) {
                 Text("${entry.role ?: "Aucun rôle"} · ${entry.userName}", style = Type.body(13))
             }
             Hairline()
+            }
+            }
         }
 
-        list.drop(3).forEach { entry ->
+        list.drop(3).forEachIndexed { i, entry ->
+            Appear(index = i + 4) {
+            Column {
             Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text("${entry.rank}", style = Type.display(16), modifier = Modifier.width(40.dp))
                 Column(Modifier.weight(1f)) {
@@ -86,6 +93,8 @@ fun PodiumScreen(app: AppContext) {
                 Text("${entry.totalScore}", style = Type.display(20))
             }
             Hairline()
+            }
+            }
         }
     }
 }

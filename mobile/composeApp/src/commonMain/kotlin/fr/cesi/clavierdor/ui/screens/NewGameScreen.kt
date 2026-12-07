@@ -1,5 +1,9 @@
 package fr.cesi.clavierdor.ui.screens
 
+import fr.cesi.clavierdor.ui.components.Motion
+import fr.cesi.clavierdor.ui.components.Appear
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -63,9 +67,9 @@ fun NewGameScreen(app: AppContext) {
 
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
             Column(Modifier.fillMaxWidth().background(Palette.Brand).padding(horizontal = 20.dp, vertical = 28.dp)) {
-                Text("Nouvelle partie", style = Type.display(30))
+                Appear { Text("Nouvelle partie", style = Type.display(30)) }
                 Spacer(Modifier.height(8.dp))
-                Text("Choisis ton pseudo, puis ton rôle de développeur.", style = Type.body(15))
+                Appear(index = 1) { Text("Choisis ton pseudo, puis ton rôle de développeur.", style = Type.body(15)) }
             }
             Hairline()
             SquareField("Pseudo du joueur", playerName, { playerName = it.take(50) }, Modifier.padding(20.dp))
@@ -76,9 +80,13 @@ fun NewGameScreen(app: AppContext) {
             if (list == null) {
                 Loading()
             } else {
-                list.forEach { role ->
-                    RoleCell(role, selected?.id == role.id) { selected = role }
-                    Hairline()
+                list.forEachIndexed { i, role ->
+                    Appear(index = i) {
+                        Column {
+                            RoleCell(role, selected?.id == role.id) { selected = role }
+                            Hairline()
+                        }
+                    }
                 }
             }
         }
@@ -113,9 +121,10 @@ fun NewGameScreen(app: AppContext) {
 
 @Composable
 private fun RoleCell(role: Role, selected: Boolean, onClick: () -> Unit) {
+    val bg by animateColorAsState(if (selected) Palette.Brand else Palette.White, tween(Motion.MEDIUM))
     Column(
         Modifier.fillMaxWidth()
-            .background(if (selected) Palette.Brand else Palette.White)
+            .background(bg)
             .clickable(enabled = role.isAvailable, onClick = onClick)
             .alpha(if (role.isAvailable) 1f else 0.35f)
             .padding(20.dp),

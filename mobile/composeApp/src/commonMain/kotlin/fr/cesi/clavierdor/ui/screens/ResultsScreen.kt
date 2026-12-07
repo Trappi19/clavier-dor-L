@@ -1,5 +1,10 @@
 package fr.cesi.clavierdor.ui.screens
 
+import kotlin.math.roundToInt
+import fr.cesi.clavierdor.ui.components.Motion
+import fr.cesi.clavierdor.ui.components.Appear
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -61,20 +66,27 @@ fun ResultsScreen(app: AppContext, gameId: Int) {
         val game = data.game
 
         Column(Modifier.fillMaxWidth().background(Palette.Brand).padding(20.dp)) {
-            Tag("Partie terminée")
+            Appear { Tag("Partie terminée") }
             Spacer(Modifier.height(20.dp))
-            Text(game.playerName, style = Type.display(30))
-            Text("${game.role?.name ?: "Aucun rôle"} · ${formatDate(game.finishedAt)}", style = Type.body(14))
+            Appear(index = 1) { Text(game.playerName, style = Type.display(30)) }
+            Appear(index = 2) { Text("${game.role?.name ?: "Aucun rôle"} · ${formatDate(game.finishedAt)}", style = Type.body(14)) }
         }
         Hairline()
         Column(Modifier.fillMaxWidth().background(Palette.Sun).padding(20.dp)) {
             Label("Score total")
-            Text("${game.totalScore}", style = Type.display(72))
+            // Le score total défile de 0 jusqu'à sa valeur
+            val shown = remember { Animatable(0f) }
+            LaunchedEffect(game.totalScore) {
+                shown.animateTo(game.totalScore.toFloat(), tween(1200, delayMillis = 250, easing = Motion.Easing))
+            }
+            Text("${shown.value.roundToInt()}", style = Type.display(72))
             Text("100 points de base, hors bonus et malus de rôle", style = Type.body(13))
         }
         Hairline()
 
-        data.themes.forEach { theme ->
+        data.themes.forEachIndexed { i, theme ->
+            Appear(index = i + 3) {
+            Column {
             Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(18.dp).border(1.dp, Palette.Black).background(hexColor(theme.color)))
                 Spacer(Modifier.width(14.dp))
@@ -85,6 +97,8 @@ fun ResultsScreen(app: AppContext, gameId: Int) {
                 Text("${theme.points}", style = Type.display(22))
             }
             Hairline()
+            }
+            }
         }
 
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
